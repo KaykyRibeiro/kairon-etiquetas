@@ -16,6 +16,8 @@ Página única que lê etiquetas **ZPL** (arquivo `.txt` da Shopee) **no navegad
 - Lógica de ZPL, imagem, bitmap e PDF em **funções puras** (sem DOM/canvas), testáveis no Node. Só `js/tela.js` toca DOM/canvas.
 - **Nunca** reamostrar o bitmap com vizinho mais próximo em escala não inteira.
 - Toda mudança no motor vem com teste.
+- `js/` nunca importa de `testes/` nem de `referencia/`.
+- Publicação: só os arquivos do site vão ao ar (nunca `referencia/`, `testes/`, `docs/`).
 - O ID do AdSense fica **só** em `js/config.js`. Nunca colocar ID, domínio ou dado pessoal do dono sem ele passar.
 - **Nunca** versionar etiqueta real: amostras reais só em `amostras-privadas/` (ignorada pelo git).
 
@@ -35,9 +37,11 @@ js/tela.js            canvas/prévia/impressão (navegador)
 js/config.js          ID do AdSense, slots, textos
 testes/               *.test.js (node:test)
 testes/fixtures/      ZPL sintéticos + bitmaps esperados
+testes/apoio/         utilitários de teste: bitmap, codificadores, calibração, medidas
+testes/saida/         resultados gerados pelos testes (fora do git)
 amostras-privadas/    etiquetas reais — NO .gitignore, nunca sobem
-referencia/index.html versão original ("Quark Etiquetas"), só para comparação
-docs/                 briefing do projeto
+referencia/           versão original ("Quark Etiquetas") + motor-antigo.js, SÓ para teste
+docs/                 briefing e diagnóstico (diagnostico.md)
 .claude/agents/       equipe: programador, designer, testador, guardiao
 ```
 
