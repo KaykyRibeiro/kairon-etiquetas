@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<!--
+  Conversor isolado: roda dentro de <iframe sandbox="allow-scripts allow-modals allow-downloads">
+  (sem allow-same-origin), com a CSP abaixo. Sem connect-src: não há como enviar nada pela rede.
+  Scripts e estilos só do próprio site; nada embutido (sem 'unsafe-inline').
+-->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src blob:; form-action 'none'; base-uri 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Conversor de etiquetas · Kairon Etiquetas</title>
+<link rel="stylesheet" href="css/conversor.css">
+<script src="js/conversor.js" defer></script>
+</head>
+<body data-estado="vazio">
+
+<div class="raiz" id="raiz">
+
+  <div class="conv__topo">
+    <ol class="trilha" aria-label="Etapas">
+      <li data-etapa="1"><span>Arraste</span></li>
+      <li data-etapa="2"><span>Confira</span></li>
+      <li data-etapa="3"><span>Imprima</span></li>
+    </ol>
+    <p class="selo">
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 2 4 5v6c0 5 3.4 9.6 8 11 4.6-1.4 8-6 8-11V5l-8-3Zm-1.2 14.2-3.5-3.5 1.4-1.4 2.1 2.1 4.9-4.9 1.4 1.4-6.3 6.3Z"/></svg>
+      O arquivo não sai do seu computador
+    </p>
+  </div>
+
+  <!-- Região sempre presente: leitores de tela anunciam o andamento e a contagem -->
+  <p id="status" class="so-leitor" aria-live="polite"></p>
+
+  <!-- Entrada de arquivo real fica escondida; os botões abrem ela -->
+  <input id="arquivo" class="so-leitor" type="file" accept=".txt,.zpl,.prn,text/plain" multiple tabindex="-1" aria-hidden="true">
+
+  <!-- ===== Estado: VAZIO ===== -->
+  <section class="estado estado--vazio" data-estado-de="vazio" aria-label="Escolher arquivo">
+    <div class="zona" id="zona">
+      <svg class="zona__icone" viewBox="0 0 72 72" aria-hidden="true" focusable="false">
+        <path d="M18 6h26l14 14v42a4 4 0 0 1-4 4H18a4 4 0 0 1-4-4V10a4 4 0 0 1 4-4Z" fill="#FFFFFF" stroke="currentColor" stroke-width="3.5" stroke-linejoin="round"/>
+        <path d="M44 6v14h14" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linejoin="round"/>
+        <path d="M36 28v22m-9-9 9 9 9-9" fill="none" stroke="#F2A900" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <h2 class="zona__titulo">
+        <span class="normal"><span class="so-mouse">Arraste o arquivo .txt da Shopee aqui</span><span class="so-toque">Escolha o arquivo .txt da Shopee</span></span>
+        <span class="solte">Pode soltar!</span>
+      </h2>
+      <p class="zona__ou so-mouse">ou</p>
+      <button type="button" class="botao botao--principal botao--grande" data-abrir-arquivo id="escolher">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M3 6a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6Z"/></svg>
+        Escolher arquivo
+      </button>
+      <p class="zona__obs">Pode escolher vários arquivos de uma vez.</p>
+    </div>
+  </section>
+
+  <!-- ===== Estado: CARREGANDO ===== -->
+  <section class="estado estado--carregando" data-estado-de="carregando" aria-label="Lendo o arquivo" hidden>
+    <div class="carregando" aria-busy="true">
+      <div class="giro" aria-hidden="true"></div>
+      <h2>Lendo suas etiquetas…</h2>
+      <p>Leva só alguns segundos.</p>
+      <div class="progresso" id="progresso" role="progressbar" aria-label="Andamento" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+        <span id="progresso-barra"></span>
+      </div>
+      <p id="progresso-texto"></p>
+    </div>
+  </section>
+
+  <!-- ===== Estado: ERRO ===== -->
+  <section class="estado estado--erro" data-estado-de="erro" aria-label="Problema com o arquivo" hidden>
+    <div class="erro" role="alert">
+      <div class="erro__cabeca">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm-1 5h2v7h-2V7Zm0 9h2v2h-2v-2Z"/></svg>
+        <div>
+          <h2 id="titulo-erro" tabindex="-1">Não conseguimos ler este arquivo</h2>
+          <p id="erro-arquivo">Arquivo: <span class="nome-arquivo" id="erro-nome"></span></p>
+          <p id="erro-mensagem"></p>
+          <p id="erro-link" hidden><a class="botao botao--principal" href="./" target="_top">Ir para a página inicial</a></p>
+        </div>
+      </div>
+      <div id="erro-passos">
+        <h3>O que fazer:</h3>
+        <ol>
+          <li>Na Shopee, baixe a etiqueta de novo escolhendo o formato para <strong>impressora térmica</strong> (arquivo .txt).</li>
+          <li>Confira se escolheu o arquivo <strong>.txt</strong>, e não o PDF ou a foto.</li>
+          <li>Se o arquivo veio por WhatsApp ou e-mail, salve no computador antes de abrir aqui.</li>
+        </ol>
+        <button type="button" class="botao botao--principal" data-abrir-arquivo>Escolher outro arquivo</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Estado: PRONTO ===== -->
+  <section class="estado estado--pronto" data-estado-de="pronto" aria-label="Etiquetas prontas" hidden>
+    <div class="resultado">
+      <div class="resultado__texto">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm-1.4 14.6-4.2-4.2 1.4-1.4 2.8 2.8 6-6 1.4 1.4-7.4 7.4Z"/></svg>
+        <div>
+          <h2 class="contagem" id="contagem" tabindex="-1"></h2>
+          <p class="origem" id="origem"></p>
+        </div>
+      </div>
+      <button type="button" class="botao botao--texto" id="limpar">Limpar</button>
+    </div>
+
+    <div class="acoes">
+      <button type="button" class="botao botao--principal botao--grande" id="imprimir">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M7 3h10v4H7V3Zm-2 5h14a3 3 0 0 1 3 3v6h-4v4H6v-4H2v-6a3 3 0 0 1 3-3Zm3 8v3h8v-3H8Zm10-5.5a1 1 0 1 0 0 2 1 1 0 0 0 0-2Z"/></svg>
+        Imprimir
+      </button>
+      <button type="button" class="botao botao--grande" id="baixar-pdf">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M11 3h2v9.2l3.3-3.3 1.4 1.4L12 16l-5.7-5.7 1.4-1.4 3.3 3.3V3ZM4 18h16v2H4v-2Z"/></svg>
+        Baixar PDF
+      </button>
+    </div>
+    <p class="aviso-acao" id="aviso-acao" aria-live="polite"></p>
+
+    <p class="dica-imp">
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm-1 8h2v8h-2v-8Zm0-4h2v2h-2V6Z"/></svg>
+      <span>Na janela de impressão use papel <strong>100 × 150 mm</strong>, escala <strong>Personalizado: 100%</strong> e margens <strong>0</strong>.</span>
+    </p>
+
+    <ul class="avisos" id="avisos" aria-label="Observações sobre o arquivo" hidden></ul>
+
+    <h3 class="titulo-conferir">Confira antes de imprimir</h3>
+    <ul class="grade" id="grade" aria-label="Prévia das etiquetas"></ul>
+    <p class="mais" id="mais-caixa" hidden>
+      <button type="button" class="botao" id="mais">Mostrar mais etiquetas</button>
+    </p>
+  </section>
+
+</div>
+
+<!-- Arrastando por cima quando a área de soltar não está na tela -->
+<div class="soltar-aviso" aria-hidden="true"><p>Pode soltar!</p></div>
+
+<!-- Só aparece na impressão: uma imagem 1-bit por página, 100 × 150 mm -->
+<div class="impressao" id="impressao" aria-hidden="true"></div>
+
+</body>
+</html>

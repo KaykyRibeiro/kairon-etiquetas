@@ -115,3 +115,20 @@ export async function gerarPdf(bitmaps)
 - **`^XA` aninhado:** um `^XA` com etiqueta aberta (sem `^XZ`) descarta a anterior e gera o aviso "Uma etiqueta sem ^XZ foi descartada." Arquivo que termina sem `^XZ` abre a última etiqueta com aviso.
 - **Aviso de DPI:** só aparece quando não há `^PW` **e** a largura da maior imagem não é típica de 100 mm/4 pol (760–840, 1150–1240 ou 2300–2480 pontos). Texto: "Não deu para ter certeza da resolução da etiqueta; foi usado N dpi."
 - **Comandos desconhecidos** geram um aviso único: "Comandos ignorados: ^XX, ^YY."
+
+## `js/png.js` (Fase 3/4, para a tela)
+
+```js
+export async function gerarPng(pagina) // → Uint8Array (arquivo PNG)
+export function crc32(bytes)           // CRC-32 do PNG
+```
+
+- PNG **1-bit com paleta** (índice 0 = branco, 1 = preto), `largura × altura` = os pontos da página (800 × 1200 ou 1200 × 1800). As `linhas` empacotadas entram direto (filtro 0 em toda linha), sem reamostrar e sem `px`.
+- Pedaço `pHYs` com `pontosPorMm × 1000` pontos por metro (100 × 150 mm para quem abrir o PNG).
+- Compressão: `deflate` de `js/pdf.js` (agora exportada), formato zlib via `CompressionStream`.
+- Determinístico. Página inválida ou erro interno vira `ErroEtiqueta`.
+- Uso: prévia (reduzida pelo CSS da tela) e impressão pelo navegador (`width: 100mm; height: 150mm`).
+
+## Montagem para o navegador
+
+`js/conversor.js` é **gerado** por `npm run montar` (`ferramentas/montar.js`) a partir de `imagem`, `zpl`, `bitmap`, `pdf`, `png` e `tela`: um script clássico, cada módulo numa função isolada. Motivo: o conversor roda em iframe sandbox de origem opaca, e `<script type="module">` é buscado em modo CORS, o que falha a partir de origem `null` em host estático. O teste `montagem: js/conversor.js está atualizado` falha se alguém editar um módulo e esquecer de rodar a montagem.

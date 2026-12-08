@@ -5,7 +5,9 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "test": "node --test \"testes/**/*.test.js\""
+    "test": "node --test \"testes/**/*.test.js\"",
+    "montar": "node ferramentas/montar.js",
+    "teste:navegador": "node testes/navegador/rodar.js"
   },
   "engines": {
     "node": ">=22"

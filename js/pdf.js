@@ -22,7 +22,8 @@ export function tamanhoPdf(bm) {
   return { L: num(bm.largura / bm.pontosPorMm * 72 / 25.4), A: num(bm.altura / bm.pontosPorMm * 72 / 25.4) };
 }
 
-async function deflate(bytes) {
+// Exportada para o PNG da impressão (js/png.js), que usa o mesmo formato zlib.
+export async function deflate(bytes) {
   // "deflate" do CompressionStream é o formato zlib, que é o que /FlateDecode espera.
   // Escreve direto no stream (sem Blob, que guardaria uma cópia de cada página).
   const cs = new CompressionStream("deflate");
