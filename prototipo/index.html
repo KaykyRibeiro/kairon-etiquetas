@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kairon Etiquetas: imprima a etiqueta da Shopee em 10 × 15 cm</title>
+<meta name="description" content="Arraste o arquivo .txt da Shopee, confira e imprima em 10 × 15 cm na impressora térmica, ou baixe em PDF. Grátis e sem cadastro. O arquivo não sai do seu computador.">
+<meta name="theme-color" content="#0A6B4D">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/moldura.css">
+</head>
+<body>
+<!--
+  PROTÓTIPO DA MOLDURA (vai virar o index.html da raiz).
+  Aqui ficam: layout, textos e anúncios. O conversor fica isolado no iframe.
+-->
+<a class="pular" href="#conversor">Pular para o conversor</a>
+
+<header class="topo">
+  <div class="topo__interno">
+    <a class="marca" href="./" aria-label="Kairon Etiquetas, página inicial">
+      <svg class="marca__logo" viewBox="0 0 48 48" width="40" height="40" aria-hidden="true" focusable="false">
+        <rect width="48" height="48" rx="12" fill="#0A6B4D"/>
+        <rect x="13" y="7" width="22" height="34" rx="3" fill="#FFFFFF"/>
+        <path d="M13 13V10a3 3 0 0 1 3-3h16a3 3 0 0 1 3 3v3z" fill="#F2A900"/>
+        <rect x="18" y="17" width="4.4" height="18" fill="#13212B"/>
+        <path d="M30.5 17 22.6 26l7.9 9" fill="none" stroke="#13212B" stroke-width="4.4"/>
+      </svg>
+      <span class="marca__nome"><strong>Kairon</strong> Etiquetas</span>
+    </a>
+    <nav class="topo__nav" aria-label="Links principais">
+      <!-- no site real: ajuda.html -->
+      <a href="#dica-impressora">Ajuda</a>
+    </nav>
+  </div>
+</header>
+
+<div class="pagina">
+
+  <aside class="anuncio anuncio--lateral anuncio--esq" aria-label="Publicidade">
+    <span class="anuncio__rotulo">Publicidade</span>
+    <div class="anuncio__espaco" data-slot="lateral-esquerda"><span>Espaço publicitário</span></div>
+  </aside>
+
+  <main id="conteudo" class="conteudo">
+
+    <section class="abertura" aria-labelledby="titulo">
+      <h1 id="titulo">Etiqueta da Shopee pronta para a impressora térmica</h1>
+      <p class="abertura__sub">Arraste o arquivo <strong>.txt</strong>, confira e imprima em <strong>10 × 15 cm</strong>. Grátis, sem cadastro.</p>
+    </section>
+
+    <!-- No site real: sandbox="allow-scripts allow-modals allow-downloads" (sem allow-same-origin). -->
+    <div class="conversor-caixa">
+      <iframe id="conversor" class="conversor"
+        src="conversor.html"
+        title="Conversor de etiquetas: escolha o arquivo, confira e imprima"
+        sandbox="allow-scripts allow-modals allow-downloads"></iframe>
+    </div>
+
+    <section class="bloco" aria-labelledby="como-funciona">
+      <h2 id="como-funciona">Como funciona</h2>
+      <ol class="passos">
+        <li class="passo">
+          <span class="passo__num" aria-hidden="true">1</span>
+          <div>
+            <h3>Baixe a etiqueta na Shopee</h3>
+            <p>Escolha o formato para impressora térmica. Vem um arquivo <strong>.txt</strong>.</p>
+          </div>
+        </li>
+        <li class="passo">
+          <span class="passo__num" aria-hidden="true">2</span>
+          <div>
+            <h3>Arraste o arquivo aqui</h3>
+            <p>As etiquetas aparecem na tela para você conferir antes de gastar papel.</p>
+          </div>
+        </li>
+        <li class="passo">
+          <span class="passo__num" aria-hidden="true">3</span>
+          <div>
+            <h3>Imprima ou baixe o PDF</h3>
+            <p>Cada etiqueta sai numa página de 10 × 15 cm, do jeito certo.</p>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <!-- Faixa do meio: só tablet e celular (some em ≥ 1200px, onde há laterais) -->
+    <aside class="anuncio anuncio--faixa anuncio--meio" aria-label="Publicidade">
+      <span class="anuncio__rotulo">Publicidade</span>
+      <div class="anuncio__espaco" data-slot="faixa-meio"><span>Espaço publicitário</span></div>
+    </aside>
+
+    <section class="bloco" id="dica-impressora" aria-labelledby="titulo-dica">
+      <h2 id="titulo-dica">Configure a impressora uma vez só</h2>
+      <p>Na janela que abre ao clicar em <strong>Imprimir</strong>, deixe assim:</p>
+      <dl class="ajustes">
+        <div><dt>Impressora</dt><dd>a sua térmica</dd></div>
+        <div><dt>Papel</dt><dd>100 × 150 mm (não use 4 × 6 pol.)</dd></div>
+        <div><dt>Escala</dt><dd>Personalizado: 100%</dd></div>
+        <div><dt>Margens</dt><dd>Nenhuma</dd></div>
+        <div><dt>Cabeçalhos e rodapés</dt><dd>Desligados</dd></div>
+      </dl>
+      <p class="dica">Dica: imprima <strong>uma</strong> etiqueta de teste antes de mandar o lote inteiro.</p>
+      <!-- no site real: ajuda.html -->
+      <p><a href="#dica-impressora">Ver o guia completo da impressora</a></p>
+    </section>
+
+    <section class="bloco" aria-labelledby="titulo-perguntas">
+      <h2 id="titulo-perguntas">Perguntas rápidas</h2>
+      <details class="pergunta">
+        <summary>Meu arquivo é enviado para algum lugar?</summary>
+        <p>Não. O arquivo é lido aqui mesmo, no seu navegador. Nada é enviado para servidor nenhum, nem para os anúncios.</p>
+      </details>
+      <details class="pergunta">
+        <summary>Por que não imprimir o .txt direto?</summary>
+        <p>O Windows não entende esse arquivo: a impressora sai imprimindo letras e números no lugar da etiqueta, e você perde papel. Aqui a etiqueta é desenhada antes de imprimir.</p>
+      </details>
+      <details class="pergunta">
+        <summary>Funciona no celular?</summary>
+        <p>Funciona. No celular, toque em <strong>Baixar PDF</strong> e abra o PDF no aplicativo da sua impressora.</p>
+      </details>
+    </section>
+
+  </main>
+
+  <aside class="anuncio anuncio--lateral anuncio--dir" aria-label="Publicidade">
+    <span class="anuncio__rotulo">Publicidade</span>
+    <div class="anuncio__espaco" data-slot="lateral-direita"><span>Espaço publicitário</span></div>
+  </aside>
+
+</div>
+
+<aside class="anuncio anuncio--faixa anuncio--baixo" aria-label="Publicidade">
+  <span class="anuncio__rotulo">Publicidade</span>
+  <div class="anuncio__espaco" data-slot="faixa-inferior"><span>Espaço publicitário</span></div>
+</aside>
+
+<footer class="rodape">
+  <nav aria-label="Links do rodapé">
+    <!-- no site real: ajuda.html e privacidade.html -->
+    <a href="#dica-impressora">Ajuda</a>
+    <a href="#titulo-perguntas">Privacidade</a>
+  </nav>
+  <p>Kairon Etiquetas é uma ferramenta independente, sem ligação com a Shopee.<br>O arquivo da etiqueta é lido no seu navegador e não é enviado para nenhum servidor.</p>
+</footer>
+
+<script>
+  // Protótipo: o conversor avisa só a ALTURA dele (um número), para o iframe
+  // crescer sem barra de rolagem interna. Nenhum conteúdo da etiqueta passa por aqui.
+  (function () {
+    var quadro = document.getElementById("conversor");
+    // Demo: index.html#pronto abre o conversor já no estado "pronto" (só no protótipo)
+    var demo = /^#(carregando|erro|pronto)$/.test(location.hash) ? location.hash : "";
+    if (demo) quadro.src = "conversor.html" + demo;
+    window.addEventListener("message", function (e) {
+      if (e.source !== quadro.contentWindow) return;
+      var d = e.data;
+      if (!d || d.tipo !== "altura" || typeof d.valor !== "number" || !isFinite(d.valor)) return;
+      if (demo && d.demo !== demo) return;   // só protótipo: ignora o carregamento anterior do iframe
+      var h = Math.max(420, Math.min(Math.ceil(d.valor), 20000));
+      quadro.style.height = h + "px";
+    });
+  })();
+</script>
+</body>
+</html>

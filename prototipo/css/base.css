@@ -1,0 +1,99 @@
+/* Kairon Etiquetas — base compartilhada (moldura e conversor)
+   Protótipo. Cores medidas em LEIA-ME.md. */
+
+:root {
+  --tinta: #13212B;          /* texto principal */
+  --suave: #4F5B66;          /* texto secundário */
+  --fundo: #F6F4EF;          /* fundo da página (papel claro) */
+  --superficie: #FFFFFF;     /* cartões */
+  --primaria: #0A6B4D;       /* verde Kairon: botões e destaques */
+  --primaria-escura: #07533B;/* hover/pressionado */
+  --primaria-clara: #E4F2EC; /* fundo da área de soltar ativa */
+  --destaque: #F2A900;       /* âmbar: só decorativo ou com texto --tinta */
+  --destaque-claro: #FFF4D6; /* fundo de dica */
+  --erro: #B42318;
+  --erro-claro: #FDEDEB;
+  --borda: #DDD7CB;          /* borda decorativa */
+  --anuncio: #ECE8DF;        /* fundo do espaço publicitário */
+  --raio: 14px;
+  --sombra: 0 1px 2px rgba(19, 33, 43, .06), 0 4px 16px rgba(19, 33, 43, .06);
+  --fonte: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  font: 16px/1.5 var(--fonte);
+  color: var(--tinta);
+  background: var(--fundo);
+  overflow-wrap: break-word;
+}
+
+img, svg { max-width: 100%; }
+
+a { color: var(--primaria); text-underline-offset: 2px; }
+a:hover { color: var(--primaria-escura); }
+
+/* Foco visível em tudo que é interativo (teclado) */
+:focus-visible {
+  outline: 3px solid var(--tinta);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* Botões: alvo mínimo de 44px */
+.botao {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .5rem;
+  min-height: 48px;
+  padding: .7rem 1.4rem;
+  border: 2px solid var(--primaria);
+  border-radius: 12px;
+  background: var(--superficie);
+  color: var(--primaria);
+  font: inherit;
+  font-weight: 700;
+  line-height: 1.2;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color .15s, color .15s, transform .1s;
+}
+.botao:hover { background: var(--primaria-clara); color: var(--primaria-escura); }
+.botao:active { transform: translateY(1px); }
+.botao svg { flex: none; width: 22px; height: 22px; }
+
+.botao--principal { background: var(--primaria); color: #FFFFFF; }
+.botao--principal:hover { background: var(--primaria-escura); border-color: var(--primaria-escura); color: #FFFFFF; }
+
+.botao--grande { min-height: 56px; font-size: 1.1rem; padding: .8rem 1.6rem; }
+
+.botao--texto {
+  border-color: transparent;
+  background: transparent;
+  color: var(--suave);
+  font-weight: 600;
+  min-height: 44px;
+  padding: .5rem .9rem;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.botao--texto:hover { background: var(--anuncio); color: var(--tinta); }
+
+.so-leitor {
+  position: absolute !important;
+  width: 1px; height: 1px;
+  padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0);
+  white-space: nowrap; border: 0;
+}
+
+[hidden] { display: none !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48" role="img" aria-labelledby="t">
+  <title id="t">Kairon Etiquetas</title>
+  <rect width="48" height="48" rx="12" fill="#0A6B4D"/>
+  <rect x="13" y="7" width="22" height="34" rx="3" fill="#FFFFFF"/>
+  <path d="M13 13V10a3 3 0 0 1 3-3h16a3 3 0 0 1 3 3v3z" fill="#F2A900"/>
+  <rect x="18" y="17" width="4.4" height="18" fill="#13212B"/>
+  <path d="M30.5 17 22.6 26l7.9 9" fill="none" stroke="#13212B" stroke-width="4.4" stroke-linejoin="miter"/>
+</svg>

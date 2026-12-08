@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Conversor de etiquetas · Kairon Etiquetas</title>
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/conversor.css">
+</head>
+<body data-estado="vazio">
+<!--
+  PROTÓTIPO DO CONVERSOR (vai virar o conversor.html da raiz, dentro do iframe isolado).
+  Não lê arquivo nenhum: os estados são simulados. Etiquetas são desenhos fictícios.
+-->
+
+<!-- Desenho da etiqueta FICTÍCIA (sem nenhum dado real) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="etiqueta-ficticia" viewBox="0 0 100 150">
+    <rect x="0" y="0" width="100" height="150" fill="#FFFFFF"/>
+    <rect x="3" y="3" width="94" height="144" fill="none" stroke="#000" stroke-width=".6"/>
+    <rect x="7" y="7" width="30" height="11" rx="1.5" fill="#000"/>
+    <text x="22" y="14.3" text-anchor="middle" font-family="system-ui, sans-serif" font-size="4.4" font-weight="700" fill="#FFF">EXEMPLO</text>
+    <rect x="62" y="7" width="31" height="4" rx="1" fill="#B8B8B8"/>
+    <rect x="70" y="13" width="23" height="4" rx="1" fill="#B8B8B8"/>
+    <path d="M3 22h94" stroke="#000" stroke-width=".6"/>
+    <path transform="translate(0 26) scale(1 20)" fill="#000" d="M10.0 0h0.6v1h-0.6zM12.3 0h1.2v1h-1.2zM14.0 0h0.6v1h-0.6zM15.2 0h1.8v1h-1.8zM18.1 0h0.6v1h-0.6zM19.2 0h0.6v1h-0.6zM21.4 0h1.2v1h-1.2zM23.8 0h0.6v1h-0.6zM24.9 0h1.8v1h-1.8zM27.3 0h1.2v1h-1.2zM29.6 0h0.6v1h-0.6zM31.8 0h0.6v1h-0.6zM33.0 0h1.2v1h-1.2zM35.3 0h1.8v1h-1.8zM37.6 0h0.6v1h-0.6zM38.8 0h1.2v1h-1.2zM41.6 0h0.6v1h-0.6zM42.8 0h0.6v1h-0.6zM44.5 0h1.8v1h-1.8zM47.4 0h0.6v1h-0.6zM48.5 0h1.2v1h-1.2zM50.3 0h1.2v1h-1.2zM53.1 0h0.6v1h-0.6zM54.3 0h0.6v1h-0.6zM56.0 0h1.8v1h-1.8zM58.3 0h0.6v1h-0.6zM59.5 0h1.2v1h-1.2zM61.8 0h0.6v1h-0.6zM64.0 0h0.6v1h-0.6zM65.2 0h1.2v1h-1.2zM66.9 0h1.8v1h-1.8zM69.8 0h0.6v1h-0.6zM71.0 0h0.6v1h-0.6zM73.2 0h1.2v1h-1.2zM75.0 0h0.6v1h-0.6zM76.7 0h1.8v1h-1.8zM79.0 0h0.6v1h-0.6zM80.7 0h1.2v1h-1.2zM82.5 0h0.6v1h-0.6zM84.7 0h1.2v1h-1.2zM86.5 0h0.6v1h-0.6zM87.6 0h1.8v1h-1.8z"/>
+    <rect x="30" y="49" width="40" height="3" rx="1" fill="#B8B8B8"/>
+    <path d="M3 56h94" stroke="#000" stroke-width=".6"/>
+    <rect x="7" y="60" width="26" height="3.2" rx="1" fill="#000"/>
+    <rect x="7" y="67" width="60" height="4" rx="1" fill="#B8B8B8"/>
+    <rect x="7" y="74" width="78" height="3" rx="1" fill="#B8B8B8"/>
+    <rect x="7" y="80" width="70" height="3" rx="1" fill="#B8B8B8"/>
+    <rect x="7" y="86" width="40" height="3" rx="1" fill="#B8B8B8"/>
+    <path d="M3 93h94" stroke="#000" stroke-width=".6"/>
+    <rect x="7" y="97" width="22" height="3.2" rx="1" fill="#000"/>
+    <rect x="7" y="104" width="50" height="3" rx="1" fill="#B8B8B8"/>
+    <rect x="7" y="110" width="44" height="3" rx="1" fill="#B8B8B8"/>
+    <g fill="#000">
+      <rect x="66" y="104" width="27" height="27" fill="none" stroke="#000" stroke-width="1"/>
+      <rect x="68" y="106" width="7" height="7"/><rect x="84" y="106" width="7" height="7"/><rect x="68" y="122" width="7" height="7"/>
+      <rect x="77" y="108" width="3" height="3"/><rect x="78" y="115" width="5" height="2"/><rect x="85" y="116" width="3" height="5"/>
+      <rect x="77" y="122" width="3" height="3"/><rect x="82" y="125" width="5" height="3"/><rect x="88" y="124" width="3" height="5"/>
+      <rect x="70" y="116" width="4" height="3"/>
+    </g>
+    <path d="M3 136h94" stroke="#000" stroke-width=".6"/>
+    <text x="50" y="143.5" text-anchor="middle" font-family="system-ui, sans-serif" font-size="4" fill="#000">ETIQUETA FICTÍCIA · SÓ PARA DEMONSTRAÇÃO</text>
+  </symbol>
+</svg>
+
+<div class="raiz" id="raiz">
+
+  <!-- ===== DEMO: esta barra NÃO vai para o site ===== -->
+  <div class="demo" role="group" aria-label="Demonstração: trocar o estado da tela">
+    <span class="demo__rotulo">DEMO <small>(não vai para o site)</small></span>
+    <div class="demo__botoes">
+      <button type="button" data-ir="vazio" aria-pressed="true">Vazio</button>
+      <button type="button" data-ir="carregando" aria-pressed="false">Carregando</button>
+      <button type="button" data-ir="erro" aria-pressed="false">Erro</button>
+      <button type="button" data-ir="pronto" aria-pressed="false">Pronto</button>
+    </div>
+  </div>
+
+  <div class="conv__topo">
+    <ol class="trilha" aria-label="Etapas">
+      <li data-etapa="1"><span>Arraste</span></li>
+      <li data-etapa="2"><span>Confira</span></li>
+      <li data-etapa="3"><span>Imprima</span></li>
+    </ol>
+    <p class="selo">
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 2 4 5v6c0 5 3.4 9.6 8 11 4.6-1.4 8-6 8-11V5l-8-3Zm-1.2 14.2-3.5-3.5 1.4-1.4 2.1 2.1 4.9-4.9 1.4 1.4-6.3 6.3Z"/></svg>
+      O arquivo não sai do seu computador
+    </p>
+  </div>
+
+  <!-- Região sempre presente: leitores de tela anunciam a contagem e o andamento -->
+  <p id="status" class="so-leitor" aria-live="polite"></p>
+
+  <!-- Entrada de arquivo real fica escondida; os botões abrem ela -->
+  <input id="arquivo" class="so-leitor" type="file" accept=".txt,.zpl,.prn,text/plain" multiple tabindex="-1" aria-hidden="true">
+
+  <!-- ===== Estado: VAZIO ===== -->
+  <section class="estado estado--vazio" data-estado-de="vazio" aria-label="Escolher arquivo">
+    <div class="zona" id="zona">
+      <svg class="zona__icone" viewBox="0 0 72 72" aria-hidden="true" focusable="false">
+        <path d="M18 6h26l14 14v42a4 4 0 0 1-4 4H18a4 4 0 0 1-4-4V10a4 4 0 0 1 4-4Z" fill="#FFFFFF" stroke="currentColor" stroke-width="3.5" stroke-linejoin="round"/>
+        <path d="M44 6v14h14" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linejoin="round"/>
+        <path d="M36 28v22m-9-9 9 9 9-9" fill="none" stroke="#F2A900" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <h2 class="zona__titulo">
+        <span class="normal"><span class="so-mouse">Arraste o arquivo .txt da Shopee aqui</span><span class="so-toque">Escolha o arquivo .txt da Shopee</span></span>
+        <span class="solte">Pode soltar!</span>
+      </h2>
+      <p class="zona__ou so-mouse">ou</p>
+      <button type="button" class="botao botao--principal botao--grande" data-abrir-arquivo>
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M3 6a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6Z"/></svg>
+        Escolher arquivo
+      </button>
+      <p class="zona__obs">Pode escolher vários arquivos de uma vez.</p>
+    </div>
+  </section>
+
+  <!-- ===== Estado: CARREGANDO ===== -->
+  <section class="estado estado--carregando" data-estado-de="carregando" aria-label="Lendo o arquivo" hidden>
+    <div class="carregando" aria-busy="true">
+      <div class="giro" aria-hidden="true"></div>
+      <h2>Lendo suas etiquetas…</h2>
+      <p>Leva só alguns segundos.</p>
+      <div class="progresso" role="progressbar" aria-label="Andamento" aria-valuemin="0" aria-valuemax="2" aria-valuenow="1" aria-valuetext="1 de 2 etiquetas">
+        <span></span>
+      </div>
+      <p>1 de 2 etiquetas</p>
+    </div>
+  </section>
+
+  <!-- ===== Estado: ERRO ===== -->
+  <section class="estado estado--erro" data-estado-de="erro" aria-label="Problema com o arquivo" hidden>
+    <div class="erro" role="alert">
+      <div class="erro__cabeca">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm-1 5h2v7h-2V7Zm0 9h2v2h-2v-2Z"/></svg>
+        <div>
+          <h2 id="titulo-erro" tabindex="-1">Não conseguimos ler este arquivo</h2>
+          <p>O arquivo <span class="nome-arquivo">foto-do-pedido.pdf</span> não é uma etiqueta .txt da Shopee.</p>
+        </div>
+      </div>
+      <h3>O que fazer:</h3>
+      <ol>
+        <li>Na Shopee, baixe a etiqueta de novo escolhendo o formato para <strong>impressora térmica</strong> (arquivo .txt).</li>
+        <li>Confira se escolheu o arquivo <strong>.txt</strong>, e não o PDF ou a foto.</li>
+        <li>Se o arquivo veio por WhatsApp ou e-mail, salve no computador antes de abrir aqui.</li>
+      </ol>
+      <button type="button" class="botao botao--principal" data-abrir-arquivo>Escolher outro arquivo</button>
+    </div>
+  </section>
+
+  <!-- ===== Estado: PRONTO ===== -->
+  <section class="estado estado--pronto" data-estado-de="pronto" aria-label="Etiquetas prontas" hidden>
+    <div class="resultado">
+      <div class="resultado__texto">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm-1.4 14.6-4.2-4.2 1.4-1.4 2.8 2.8 6-6 1.4 1.4-7.4 7.4Z"/></svg>
+        <div>
+          <h2 class="contagem" id="contagem" tabindex="-1">2 etiquetas prontas</h2>
+          <p class="origem">do arquivo <span class="nome-arquivo">etiquetas-shopee.txt</span></p>
+        </div>
+      </div>
+      <button type="button" class="botao botao--texto" data-ir="vazio">Limpar</button>
+    </div>
+
+    <div class="acoes">
+      <button type="button" class="botao botao--principal botao--grande" id="imprimir">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M7 3h10v4H7V3Zm-2 5h14a3 3 0 0 1 3 3v6h-4v4H6v-4H2v-6a3 3 0 0 1 3-3Zm3 8v3h8v-3H8Zm10-5.5a1 1 0 1 0 0 2 1 1 0 0 0 0-2Z"/></svg>
+        Imprimir
+      </button>
+      <button type="button" class="botao botao--grande" id="baixar-pdf">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M11 3h2v9.2l3.3-3.3 1.4 1.4L12 16l-5.7-5.7 1.4-1.4 3.3 3.3V3ZM4 18h16v2H4v-2Z"/></svg>
+        Baixar PDF
+      </button>
+    </div>
+    <p class="aviso-demo" id="aviso-demo" aria-live="polite"></p>
+
+    <p class="dica-imp">
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm-1 8h2v8h-2v-8Zm0-4h2v2h-2V6Z"/></svg>
+      <span>Na janela de impressão use papel <strong>100 × 150 mm</strong>, escala <strong>100%</strong> e margens <strong>0</strong>.</span>
+    </p>
+
+    <h3 class="titulo-conferir">Confira antes de imprimir</h3>
+    <ul class="grade" aria-label="Prévia das etiquetas">
+      <li>
+        <figure class="etiqueta">
+          <svg viewBox="0 0 100 150" role="img" aria-label="Prévia da etiqueta 1 de 2 (exemplo fictício)"><use href="#etiqueta-ficticia"/></svg>
+          <figcaption><strong>Etiqueta 1 de 2</strong><span>10 × 15 cm</span></figcaption>
+        </figure>
+      </li>
+      <li>
+        <figure class="etiqueta">
+          <svg viewBox="0 0 100 150" role="img" aria-label="Prévia da etiqueta 2 de 2 (exemplo fictício)"><use href="#etiqueta-ficticia"/></svg>
+          <figcaption><strong>Etiqueta 2 de 2</strong><span>10 × 15 cm</span></figcaption>
+        </figure>
+      </li>
+    </ul>
+  </section>
+
+</div>
+
+<script>
+// Protótipo: só troca de tela. Não lê, não envia e não guarda arquivo nenhum.
+(function () {
+  "use strict";
+  var corpo = document.body;
+  var raiz = document.getElementById("raiz");
+  var status = document.getElementById("status");
+  var entrada = document.getElementById("arquivo");
+  var zona = document.getElementById("zona");
+  var timer = null;
+
+  var etapas = {
+    vazio:      { atual: 1, feitas: 0 },
+    carregando: { atual: 1, feitas: 0 },
+    erro:       { atual: 1, feitas: 0 },
+    pronto:     { atual: 2, feitas: 1 }
+  };
+  var falas = {
+    vazio: "",
+    carregando: "Lendo suas etiquetas.",
+    erro: "",
+    pronto: "2 etiquetas prontas."
+  };
+
+  function ir(estado, moverFoco) {
+    clearTimeout(timer);
+    corpo.setAttribute("data-estado", estado);
+    document.querySelectorAll("[data-estado-de]").forEach(function (s) {
+      s.hidden = s.getAttribute("data-estado-de") !== estado;
+    });
+    document.querySelectorAll(".demo [data-ir]").forEach(function (b) {
+      b.setAttribute("aria-pressed", String(b.getAttribute("data-ir") === estado));
+    });
+    var e = etapas[estado];
+    document.querySelectorAll(".trilha li").forEach(function (li) {
+      var n = Number(li.getAttribute("data-etapa"));
+      li.classList.toggle("feita", n <= e.feitas);
+      li.classList.toggle("atual", n === e.atual);
+      if (n === e.atual) li.setAttribute("aria-current", "step"); else li.removeAttribute("aria-current");
+    });
+    status.textContent = falas[estado];
+    document.getElementById("aviso-demo").textContent = "";
+    if (moverFoco) {
+      if (estado === "pronto") document.getElementById("contagem").focus();
+      else if (estado === "erro") document.getElementById("titulo-erro").focus();
+      else if (estado === "vazio") document.querySelector("[data-abrir-arquivo]").focus();
+    }
+  }
+
+  function simularLeitura() {
+    ir("carregando");
+    timer = setTimeout(function () { ir("pronto", true); }, 1400);
+  }
+
+  document.addEventListener("click", function (ev) {
+    var alvo = ev.target.closest("[data-ir], [data-abrir-arquivo]");
+    if (!alvo) {
+      if (ev.target.closest("#zona")) entrada.click();   // clicar em qualquer lugar da área abre o seletor
+      return;
+    }
+    if (alvo.hasAttribute("data-abrir-arquivo")) { entrada.click(); return; }
+    var fromDemo = !!alvo.closest(".demo");
+    ir(alvo.getAttribute("data-ir"), !fromDemo);
+  });
+
+  entrada.addEventListener("change", function () {
+    if (entrada.files.length) simularLeitura();
+    entrada.value = "";
+  });
+
+  // Arrastar e soltar (o arquivo NÃO é lido no protótipo)
+  var contador = 0;
+  zona.addEventListener("dragenter", function (e) { e.preventDefault(); contador++; zona.classList.add("arrastando"); });
+  zona.addEventListener("dragover", function (e) { e.preventDefault(); });
+  zona.addEventListener("dragleave", function () { if (--contador <= 0) { contador = 0; zona.classList.remove("arrastando"); } });
+  zona.addEventListener("drop", function (e) { e.preventDefault(); contador = 0; zona.classList.remove("arrastando"); simularLeitura(); });
+  // Evita que o navegador abra o arquivo se ele cair fora da área
+  window.addEventListener("dragover", function (e) { e.preventDefault(); });
+  window.addEventListener("drop", function (e) { e.preventDefault(); });
+
+  document.getElementById("imprimir").addEventListener("click", function () { window.print(); });
+  document.getElementById("baixar-pdf").addEventListener("click", function () {
+    document.getElementById("aviso-demo").textContent = "Demonstração: no site real, o PDF é baixado neste momento.";
+  });
+
+  // Avisa à moldura só a ALTURA (um número). Nenhum dado da etiqueta sai daqui.
+  function avisarAltura() {
+    if (window.parent === window) return;
+    window.parent.postMessage({ tipo: "altura", valor: raiz.offsetHeight, demo: location.hash }, "*"); // "demo" só existe no protótipo
+  }
+  if ("ResizeObserver" in window) new ResizeObserver(avisarAltura).observe(raiz);
+  window.addEventListener("load", avisarAltura);
+
+  // Demo: conversor.html#pronto (ou #erro, #carregando) abre direto no estado
+  var inicial = location.hash.slice(1);
+  ir(etapas.hasOwnProperty(inicial) ? inicial : "vazio");
+  window.addEventListener("hashchange", function () {
+    var h = location.hash.slice(1);
+    if (etapas.hasOwnProperty(h)) ir(h);
+  });
+})();
+</script>
+</body>
+</html>

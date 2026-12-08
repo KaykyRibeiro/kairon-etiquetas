@@ -1,0 +1,199 @@
+/* Kairon Etiquetas — moldura (index.html): layout, textos e anúncios.
+   Larguras: < 768 celular | 768–1199 tablet | ≥ 1200 desktop (laterais 160) | ≥ 1600 (laterais 300) */
+
+.pular {
+  position: absolute; left: 12px; top: -100px; z-index: 10;
+  padding: .75rem 1rem; border-radius: 10px;
+  background: var(--tinta); color: #FFFFFF; font-weight: 700; text-decoration: none;
+}
+.pular:focus { top: 12px; color: #FFFFFF; }
+
+/* ---------- Cabeçalho ---------- */
+.topo { background: var(--superficie); border-bottom: 1px solid var(--borda); }
+.topo__interno {
+  max-width: 1240px; margin: 0 auto;
+  padding: .6rem 16px;
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+}
+.marca {
+  display: inline-flex; align-items: center; gap: .6rem;
+  min-height: 44px; color: var(--tinta); text-decoration: none;
+}
+.marca:hover { color: var(--tinta); }
+.marca__logo { width: 40px; height: 40px; flex: none; }
+.marca__nome { font-size: 1.25rem; letter-spacing: -.01em; white-space: nowrap; }
+.marca__nome strong { font-weight: 800; }
+.topo__nav a {
+  display: inline-flex; align-items: center; min-height: 44px; padding: 0 .75rem;
+  font-weight: 600; border-radius: 10px;
+}
+
+/* ---------- Grade da página ---------- */
+.pagina {
+  max-width: 880px; margin: 0 auto;
+  padding: 0 16px;
+}
+.conteudo { min-width: 0; }
+
+.abertura { padding: 1.5rem 0 1rem; }
+.abertura h1 {
+  margin: 0 0 .4rem;
+  font-size: clamp(1.5rem, 1.1rem + 2vw, 2.25rem);
+  line-height: 1.15; letter-spacing: -.02em;
+}
+.abertura__sub { margin: 0; font-size: 1.1rem; color: var(--suave); }
+.abertura__sub strong { color: var(--tinta); }
+
+.conversor-caixa {
+  background: var(--superficie);
+  border: 1px solid var(--borda);
+  border-radius: 20px;
+  box-shadow: var(--sombra);
+  overflow: hidden;
+}
+.conversor {
+  display: block; width: 100%;
+  height: 560px;              /* altura inicial; o conversor informa a altura real */
+  border: 0;
+  background: var(--superficie);
+}
+
+/* ---------- Blocos de conteúdo ---------- */
+.bloco {
+  margin-top: 2.5rem;
+}
+.bloco h2 { font-size: 1.4rem; line-height: 1.25; margin: 0 0 1rem; letter-spacing: -.01em; }
+.bloco p { margin: 0 0 .75rem; }
+
+.passos {
+  list-style: none; margin: 0; padding: 0;
+  display: grid; gap: 1rem;
+  grid-template-columns: 1fr;
+}
+.passo {
+  display: flex; gap: .9rem; align-items: flex-start;
+  padding: 1rem 1.1rem;
+  background: var(--superficie); border: 1px solid var(--borda); border-radius: var(--raio);
+}
+.passo h3 { margin: 0 0 .2rem; font-size: 1.05rem; }
+.passo p { margin: 0; color: var(--suave); }
+.passo__num {
+  flex: none; display: grid; place-items: center;
+  width: 36px; height: 36px; border-radius: 50%;
+  background: var(--destaque); color: var(--tinta); font-weight: 800;
+}
+
+.ajustes {
+  margin: 0 0 1rem; padding: 0;
+  background: var(--superficie); border: 1px solid var(--borda); border-radius: var(--raio);
+}
+.ajustes div {
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: .25rem 1rem;
+  padding: .7rem 1.1rem; border-top: 1px solid var(--borda);
+}
+.ajustes div:first-child { border-top: 0; }
+.ajustes dt { color: var(--suave); }
+.ajustes dd { margin: 0; font-weight: 700; }
+.dica {
+  padding: .75rem 1rem; border-radius: 10px;
+  background: var(--destaque-claro); border-left: 4px solid var(--destaque);
+}
+
+.pergunta {
+  background: var(--superficie); border: 1px solid var(--borda); border-radius: var(--raio);
+  margin-bottom: .6rem;
+}
+.pergunta summary {
+  cursor: pointer; font-weight: 700;
+  min-height: 44px; padding: .75rem 1.1rem;
+  display: flex; align-items: center;
+}
+.pergunta p { padding: 0 1.1rem .9rem; margin: 0; color: var(--suave); }
+
+/* ---------- Espaços de anúncio ---------- */
+.anuncio { text-align: center; }
+.anuncio__rotulo {
+  display: block; margin-bottom: .3rem;
+  font-size: .75rem; letter-spacing: .06em; text-transform: uppercase; color: var(--suave);
+}
+.anuncio__espaco {
+  display: grid; place-items: center;
+  margin: 0 auto;
+  background: var(--anuncio);
+  border: 1px dashed #C9C1B1;
+  border-radius: 8px;
+  color: var(--suave); font-size: .9rem;
+  overflow: hidden;           /* anúncio nunca vaza do espaço reservado */
+}
+
+/* Faixas: largura fluida, ALTURA FIXA (página não pula) */
+.anuncio--faixa .anuncio__espaco { width: 100%; max-width: 728px; height: 100px; }   /* celular: 320×100 */
+.anuncio--meio { margin: 2.5rem 0 0; }
+.anuncio--baixo { max-width: 880px; margin: 3rem auto 0; padding: 0 16px; }
+
+/* Laterais: escondidas abaixo de 1200px */
+.anuncio--lateral { display: none; }
+
+/* ---------- Rodapé ---------- */
+.rodape {
+  margin-top: 2.5rem; padding: 1.5rem 16px 2rem;
+  border-top: 1px solid var(--borda); background: var(--superficie);
+  text-align: center; color: var(--suave); font-size: .9rem;
+}
+.rodape nav { display: flex; justify-content: center; gap: .5rem; margin-bottom: .5rem; }
+.rodape nav a {
+  display: inline-flex; align-items: center; min-height: 44px; padding: 0 .9rem;
+  font-weight: 600; font-size: 1rem;
+}
+.rodape p { margin: 0; }
+
+/* ---------- Celular muito estreito (360px) ---------- */
+@media (max-width: 380px) {
+  .marca__nome { font-size: 1.1rem; }
+  .marca__logo { width: 34px; height: 34px; }
+  .topo__nav a { padding: 0 .5rem; }
+}
+
+/* ---------- Tablet: 768–1199 ---------- */
+@media (min-width: 768px) {
+  .topo__interno, .pagina { padding-left: 24px; padding-right: 24px; }
+  .abertura { padding: 2.25rem 0 1.25rem; }
+  .passos { grid-template-columns: repeat(3, 1fr); }
+  .passo { flex-direction: column; }
+  .anuncio--faixa .anuncio__espaco { height: 90px; }                                 /* 728×90 */
+  .anuncio--baixo { padding: 0 24px; }
+}
+
+/* ---------- Desktop largo: ≥ 1200 (laterais 160×600) ---------- */
+@media (min-width: 1200px) {
+  .pagina {
+    max-width: none;
+    display: grid;
+    grid-template-columns: 160px minmax(0, 880px) 160px;
+    justify-content: center;
+    column-gap: 32px;
+    align-items: start;
+  }
+  .anuncio--lateral {
+    display: block;
+    position: sticky; top: 24px;
+    margin-top: 1.5rem;
+  }
+  .anuncio--lateral .anuncio__espaco { width: 160px; height: 600px; }
+  .anuncio--meio { display: none; }
+}
+
+/* ---------- Desktop muito largo: ≥ 1600 (laterais 300×600) ---------- */
+@media (min-width: 1600px) {
+  .pagina { grid-template-columns: 300px minmax(0, 880px) 300px; }
+  .anuncio--lateral .anuncio__espaco { width: 300px; }
+  .topo__interno { max-width: 1560px; }
+}
+
+/* ---------- Impressão: nada da moldura, nenhum anúncio ---------- */
+@media print {
+  .anuncio, .topo, .rodape, .abertura, .bloco, .pular { display: none !important; }
+  body { background: #FFFFFF; }
+  .pagina { display: block; padding: 0; max-width: none; }
+  .conversor-caixa { border: 0; box-shadow: none; border-radius: 0; }
+}
