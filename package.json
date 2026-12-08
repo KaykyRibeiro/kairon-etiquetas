@@ -1,0 +1,14 @@
+{
+  "name": "kairon-etiquetas",
+  "version": "0.1.0",
+  "description": "Imprima etiquetas ZPL (.txt da Shopee) em 10 x 15 cm direto do navegador. O arquivo não sai do seu computador.",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test \"testes/**/*.test.js\""
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "license": "UNLICENSED"
+}

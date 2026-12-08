@@ -1,0 +1,19 @@
+# Etiquetas reais de clientes: NUNCA versionar
+amostras-privadas/
+
+# Saídas de teste e arquivos gerados
+testes/saida/
+*.pdf
+
+# Dependências de desenvolvimento
+node_modules/
+
+# Sistema e editores
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+
+# Configurações locais do Claude Code
+.claude/settings.local.json

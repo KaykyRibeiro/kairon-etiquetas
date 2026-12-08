@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>Quark Etiquetas: imprima etiquetas ZPL (.txt) em 10x15</title>
+<meta name="description" content="Arraste o arquivo ZPL (.txt) e imprima em 10x15 cm em qualquer impressora térmica. O arquivo não sai do seu computador.">
+<style>
+  :root { --fundo:#f4f7f8; --caixa:#fff; --texto:#0b1a22; --suave:#5b6b74; --cor:#0f9ea8; --borda:#d5e0e3; --erro:#a3261b; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--fundo); color:var(--texto); font:16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { max-width:880px; margin:0 auto; padding:40px 20px 60px; }
+  h1 { font-size:1.9rem; margin:0 0 4px; }
+  p { margin:0 0 12px; color:var(--suave); }
+  #zona { display:block; margin:24px 0; padding:48px 20px; text-align:center; background:var(--caixa); border:2px dashed var(--cor); border-radius:16px; cursor:pointer; }
+  #zona strong { display:block; font-size:1.25rem; }
+  #zona.sobre, #zona:focus-within { background:#e3f5f6; }
+  #arquivo { position:absolute; opacity:0; width:1px; height:1px; }
+  #aviso { color:var(--erro); font-weight:600; white-space:pre-line; }
+  #barra { display:flex; gap:12px; align-items:center; flex-wrap:wrap; margin-bottom:16px; }
+  button { font:inherit; font-weight:600; border-radius:10px; padding:12px 24px; cursor:pointer; border:1px solid var(--borda); background:var(--caixa); color:var(--texto); }
+  button.principal { background:var(--cor); border-color:var(--cor); color:#fff; }
+  #etiquetas { display:grid; grid-template-columns:repeat(auto-fill, minmax(220px, 1fr)); gap:16px; }
+  #etiquetas img { display:block; width:100%; height:auto; background:#fff; border:1px solid var(--borda); border-radius:6px; }
+  details { margin-top:28px; background:var(--caixa); border:1px solid var(--borda); border-radius:12px; padding:14px 18px; }
+  summary { cursor:pointer; font-weight:600; }
+  [hidden] { display:none !important; }
+
+  @page { size:100mm 150mm; margin:0; }
+  @media print {
+    html, body { margin:0; padding:0; background:#fff; }
+    main { max-width:none; margin:0; padding:0; }
+    main > :not(#etiquetas) { display:none !important; }
+    #etiquetas { display:block; }
+    /* altura um fio menor que 150mm evita página em branco extra por arredondamento */
+    #etiquetas img { width:100mm; height:149.8mm; border:0; border-radius:0; break-inside:avoid; break-after:page; image-rendering:pixelated; }
+    #etiquetas img:last-child { break-after:auto; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <h1>Quark Etiquetas</h1>
+  <p>Arraste o arquivo <b>.txt (ZPL)</b>, confira e imprima em 10 × 15 cm. O arquivo é lido no seu navegador e não é enviado para lugar nenhum.</p>
+
+  <label id="zona">
+    <strong>Arraste o arquivo aqui</strong>
+    <span>ou clique para escolher (.txt ou .zpl)</span>
+    <input id="arquivo" type="file" accept=".txt,.zpl,.prn,text/plain" multiple>
+  </label>
+
+  <p id="aviso" role="alert" hidden></p>
+
+  <div id="barra" hidden>
+    <button class="principal" id="imprimir" type="button">Imprimir</button>
+    <button id="limpar" type="button">Limpar</button>
+    <span id="contagem" aria-live="polite"></span>
+  </div>
+
+  <div id="etiquetas"></div>
+
+  <details>
+    <summary>Como configurar a impressão (só na primeira vez)</summary>
+    <p>Na janela de impressão: escolha a impressora térmica, papel <b>100 × 150 mm</b>, escala <b>100%</b>, margens <b>nenhuma</b> e desligue <b>cabeçalhos e rodapés</b>.</p>
+    <p>Teste uma etiqueta antes de imprimir um lote.</p>
+  </details>
+</main>
+
+<script>
+"use strict";
+// Etiqueta 100 x 150 mm a 203 dpi (8 pontos por mm)
+const LARG = 800, ALT = 1200;
+const MAX_BYTES = 4 * 1024 * 1024;   // por imagem
+const MAX_ETIQUETAS = 300;
+
+function base64ParaBytes(b64) {
+  const bin = atob(b64);
+  const out = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+  return out;
+}
+
+async function inflar(bytes, limite) {
+  const leitor = new Blob([bytes]).stream().pipeThrough(new DecompressionStream("deflate")).getReader();
+  const out = new Uint8Array(limite);
+  let n = 0;
+  for (;;) {
+    const { done, value } = await leitor.read();
+    if (done) break;
+    if (n + value.length > limite) throw new Error("Imagem maior do que o arquivo declara.");
+    out.set(value, n);
+    n += value.length;
+  }
+  if (n !== limite) throw new Error("Imagem incompleta. Baixe o arquivo novamente.");
+  return out;
+}
+
+// Hexadecimal com a compressão do ZPL (G-Y, g-z, vírgula, ! e :)
+function hexZpl(texto, total, porLinha) {
+  const nib = porLinha * 2;
+  const out = new Uint8Array(total);
+  let linha = "", anterior = "0".repeat(nib), pos = 0, rep = 0;
+  const fecha = () => {
+    for (let i = 0; i < porLinha && pos < total; i++) out[pos++] = parseInt(linha.substr(i * 2, 2), 16);
+    anterior = linha;
+    linha = "";
+  };
+  for (const c of texto) {
+    if (pos >= total) break;
+    if (/\s/.test(c)) continue;
+    if (c >= "G" && c <= "Y") rep += c.charCodeAt(0) - 70;
+    else if (c >= "g" && c <= "z") rep += (c.charCodeAt(0) - 102) * 20;
+    else if (c === "," || c === "!") { linha = linha.padEnd(nib, c === "," ? "0" : "F"); rep = 0; fecha(); }
+    else if (c === ":") { linha = anterior; rep = 0; fecha(); }
+    else if (/[0-9A-Fa-f]/.test(c)) {
+      let n = Math.min(rep || 1, total * 2);
+      rep = 0;
+      while (n > 0 && pos < total) {
+        const cabe = Math.min(n, nib - linha.length);
+        linha += c.repeat(cabe);
+        n -= cabe;
+        if (linha.length === nib) fecha();
+      }
+    } else throw new Error("Formato de imagem não reconhecido.");
+  }
+  if (pos < total) throw new Error("Imagem incompleta. Baixe o arquivo novamente.");
+  return out;
+}
+
+async function lerImagem(total, porLinha, dados) {
+  total = Number(total); porLinha = Number(porLinha);
+  if (!(total > 0 && porLinha > 0 && total <= MAX_BYTES && porLinha <= 512 && total % porLinha === 0))
+    throw new Error("Tamanho de imagem inválido no arquivo.");
+  dados = dados.trim();
+  const m = /^:(Z64|B64):([A-Za-z0-9+/=\s]+):[0-9A-Fa-f]{1,4}$/.exec(dados);
+  let bytes;
+  if (m) {
+    bytes = base64ParaBytes(m[2].replace(/\s/g, ""));
+    if (m[1] === "Z64") bytes = await inflar(bytes, total);
+    else if (bytes.length !== total) throw new Error("Imagem incompleta. Baixe o arquivo novamente.");
+  } else if (/^:(Z64|B64):/.test(dados)) throw new Error("Imagem incompleta. Baixe o arquivo novamente.");
+  else bytes = hexZpl(dados, total, porLinha);
+  return { bytes, porLinha, altura: total / porLinha };
+}
+
+// Devolve uma lista de etiquetas; cada etiqueta é uma lista de {img, x, y}
+async function lerZpl(texto) {
+  const guardadas = new Map();
+  const etiquetas = [];
+  const nome = s => s.trim().toUpperCase().replace(/^[A-Z]:/, "").replace(/\.GRF$/, "");
+  let atual = null, x = 0, y = 0, copias = 1, casaX = 0, casaY = 0;
+
+  // cada comando começa com ^ ou ~
+  for (const bruto of texto.split(/(?=[\^~])/)) {
+    const cod = bruto.slice(0, 3).toUpperCase();
+    const resto = bruto.slice(3);
+
+    if (cod === "~DG") {
+      const p = /^([^,]+),(\d+),(\d+),([\s\S]*)$/.exec(resto);
+      if (!p) throw new Error("Comando de imagem (~DG) incompleto.");
+      guardadas.set(nome(p[1]), await lerImagem(p[2], p[3], p[4]));
+    } else if (cod === "^XA") {
+      atual = []; x = y = 0; copias = 1;
+    } else if (cod === "^XZ") {
+      if (atual && atual.length) {
+        for (let i = 0; i < copias; i++) {
+          etiquetas.push(atual);
+          if (etiquetas.length > MAX_ETIQUETAS) throw new Error("Máximo de " + MAX_ETIQUETAS + " etiquetas por vez.");
+        }
+      }
+      atual = null;
+    } else if (cod === "^LH") {
+      const p = resto.split(","); casaX = parseInt(p[0], 10) || 0; casaY = parseInt(p[1], 10) || 0;
+    } else if (cod === "^FO") {
+      const p = resto.split(","); x = parseInt(p[0], 10) || 0; y = parseInt(p[1], 10) || 0;
+    } else if (cod === "^PQ") {
+      copias = Math.max(1, parseInt(resto, 10) || 1);
+    } else if (cod === "^XG") {
+      const img = guardadas.get(nome(resto.split(",")[0]));
+      if (!img) throw new Error("O arquivo chama uma imagem que não está nele.");
+      if (atual) atual.push({ img, x: x + casaX, y: y + casaY });
+    } else if (cod === "^GF") {
+      const p = /^A,\d+,(\d+),(\d+),([\s\S]*)$/i.exec(resto);
+      if (!p) throw new Error("Tipo de imagem ^GF ainda não suportado.");
+      const img = await lerImagem(p[1], p[2], p[3]);
+      if (atual) atual.push({ img, x: x + casaX, y: y + casaY });
+    } else if (/^\^(FD|FV|SN|GB|GC|GD|GE|GS|IM|XF)/.test(cod)) {
+      // texto, código de barras ou desenho por comando: melhor recusar do que imprimir pela metade
+      throw new Error("Este ZPL é desenhado por comandos (texto/código de barras), e esta versão só abre etiquetas em formato de imagem, como a da Shopee.");
+    }
+  }
+  return etiquetas;
+}
+
+function desenhar(partes) {
+  const w = Math.max(LARG, ...partes.map(p => p.x + p.img.porLinha * 8));
+  const h = Math.max(ALT, ...partes.map(p => p.y + p.img.altura));
+  if (w > 4096 || h > 4096) throw new Error("Etiqueta grande demais.");
+
+  const px = new Uint8Array(w * h);
+  let x0 = w, y0 = h, x1 = -1, y1 = -1;
+  for (const { img, x, y } of partes) {
+    if (x < 0 || y < 0) throw new Error("Posição inválida na etiqueta.");
+    for (let l = 0; l < img.altura; l++)
+      for (let c = 0; c < img.porLinha * 8; c++)
+        if (img.bytes[l * img.porLinha + (c >> 3)] & (128 >> (c & 7))) {
+          const cx = x + c, cy = y + l;
+          px[cy * w + cx] = 1;
+          if (cx < x0) x0 = cx; if (cx > x1) x1 = cx;
+          if (cy < y0) y0 = cy; if (cy > y1) y1 = cy;
+        }
+  }
+  if (x1 < 0) throw new Error("A etiqueta está em branco.");
+
+  const origem = document.createElement("canvas");
+  origem.width = w; origem.height = h;
+  const octx = origem.getContext("2d");
+  const dados = octx.createImageData(w, h);
+  for (let i = 0; i < px.length; i++) {
+    const v = px[i] ? 0 : 255;
+    dados.data.set([v, v, v, 255], i * 4);
+  }
+  octx.putImageData(dados, 0, 0);
+
+  const bw = x1 - x0 + 1, bh = y1 - y0 + 1;
+  const destino = document.createElement("canvas");
+  destino.width = LARG; destino.height = ALT;
+  const ctx = destino.getContext("2d");
+  ctx.fillStyle = "#fff";
+  ctx.fillRect(0, 0, LARG, ALT);
+  ctx.imageSmoothingEnabled = false;
+
+  // Sobra de até 2 mm é aparada nas bordas para manter 1:1 (código de barras intacto).
+  // Acima disso, reduz para caber.
+  const escala = (bw <= LARG + 16 && bh <= ALT + 16) ? 1 : Math.min(LARG / bw, ALT / bh);
+  const dw = Math.round(bw * escala), dh = Math.round(bh * escala);
+  ctx.drawImage(origem, x0, y0, bw, bh, Math.floor((LARG - dw) / 2), Math.floor((ALT - dh) / 2), dw, dh);
+  return destino.toDataURL("image/png");
+}
+
+const $ = id => document.getElementById(id);
+
+function limpar() {
+  $("etiquetas").replaceChildren();
+  $("barra").hidden = true;
+  $("aviso").hidden = true;
+  $("arquivo").value = "";
+}
+
+let rodada = 0;
+async function abrir(arquivos) {
+  const lista = Array.from(arquivos);
+  if (!lista.length) return;
+  limpar();
+  const minha = ++rodada;
+  const imagens = [], erros = [];
+
+  for (const arq of lista) {
+    try {
+      if (!("DecompressionStream" in window)) throw new Error("Navegador antigo. Atualize o Chrome, Edge ou Firefox.");
+      if (arq.size > 20 * 1024 * 1024) throw new Error("Arquivo grande demais.");
+      const etiquetas = await lerZpl(await arq.text());
+      if (!etiquetas.length) throw new Error("Nenhuma etiqueta ZPL encontrada. É o arquivo .txt certo?");
+      const feitas = new Map();
+      const doArquivo = etiquetas.map(e => feitas.get(e) || feitas.set(e, desenhar(e)).get(e));
+      imagens.push(...doArquivo);
+    } catch (e) {
+      erros.push(arq.name + ": " + (e && e.message && !(e instanceof TypeError) ? e.message : "não consegui ler o arquivo."));
+    }
+  }
+  if (minha !== rodada) return;
+
+  imagens.forEach((src, i) => {
+    const img = new Image();
+    img.src = src;
+    img.width = LARG; img.height = ALT;
+    img.alt = "Etiqueta " + (i + 1);
+    $("etiquetas").append(img);
+  });
+  $("barra").hidden = !imagens.length;
+  $("contagem").textContent = imagens.length === 1 ? "1 etiqueta pronta" : imagens.length + " etiquetas prontas";
+  if (erros.length) { $("aviso").textContent = erros.join("\n"); $("aviso").hidden = false; }
+}
+
+$("arquivo").addEventListener("change", e => abrir(e.target.files));
+$("imprimir").addEventListener("click", () => window.print());
+$("limpar").addEventListener("click", () => { rodada++; limpar(); });
+
+// aceita soltar o arquivo em qualquer ponto da página
+addEventListener("dragover", e => { e.preventDefault(); $("zona").classList.add("sobre"); });
+addEventListener("dragleave", e => { if (!e.relatedTarget) $("zona").classList.remove("sobre"); });
+addEventListener("drop", e => { e.preventDefault(); $("zona").classList.remove("sobre"); abrir(e.dataTransfer.files); });
+</script>
+</body>
+</html>
