@@ -47,6 +47,7 @@ inteiras pretas, xadrez de 2 pontos, verticais de 1/2/3 pontos e um bloco largo.
 | \`amostra.pbm\` | Bitmap esperado da amostra (P1, abre no GIMP/IrfanView). |
 | \`calibracao-203.zpl\` | Calibração 800 x 1200 (203 dpi) em \`^GFA\` Z64 em \`^FO0,0\`, com \`^PW800^LL1200\`. |
 | \`calibracao-203.pbm\` | Bitmap esperado da calibração 203 dpi. |
+| \`calibracao-203-832x1210.zpl\` | Calibração 203 dpi um pouco maior que 100 x 150 mm (832 x 1210, moldura encostando nas bordas), em \`^GFA\` Z64. Passa da folga de 16 pontos do motor antigo e aciona a redução (escala 800/832). Só diagnóstico. |
 | \`calibracao-300.zpl\` | Calibração 1181 x 1772 (300 dpi) em \`^GFA\` Z64, com \`^PW1181^LL1772\`. |
 | \`calibracao-300.pbm\` | Bitmap esperado da calibração 300 dpi. |
 | \`hex-comprimido.zpl\` | Amostra em \`^GFA\` hex comprimido (G–Y, g–z, \`,\`, \`!\`, \`:\`) em \`^FO50,50\`. |
@@ -58,7 +59,7 @@ inteiras pretas, xadrez de 2 pontos, verticais de 1/2/3 pontos e um bloco largo.
 | \`lh-fo.zpl\` | \`^LH30,40\` + \`^FO20,10\`: a amostra deve ficar em (50, 50). |
 | \`ft.zpl\` | \`^FT50,130\`: no ZPL o \`^FT\` marca o canto inferior esquerdo; o topo da amostra deve ficar em (50, 50). O motor antigo ignora \`^FT\` (põe em 0,0). |
 | \`po-invertida.zpl\` | \`^POI\`: a impressora gira a etiqueta 180°. O motor antigo ignora. |
-| \`ls-lt.zpl\` | \`^LS20\` (desloca 20 pontos para a esquerda) e \`^LT15\` (desloca 15 para cima). O motor antigo ignora. |
+| \`ls-lt.zpl\` | \`^LS20\` (desloca 20 pontos para a esquerda) e \`^LT15\` (desloca 15 para baixo; pelo manual Zebra, valor positivo afasta do topo). O motor antigo ignora. |
 | \`pw-ll-300dpi.zpl\` | \`^PW1181^LL1772\` (etiqueta de 300 dpi) com a amostra em \`^FO840,1660\`, fora da área 800 x 1200. |
 | \`fw-rotacao.zpl\` | \`^FWR\` antes do \`^GFA\`. Pelo manual da Zebra, \`^FW\` vale para texto/código de barras, não para \`^GF\`: a amostra deve sair sem giro em (50, 50). |
 | \`vazio.zpl\` | Arquivo vazio (0 bytes): deve dar mensagem "nenhuma etiqueta". |
@@ -92,6 +93,12 @@ export function gerarFixtures(pasta) {
     const { bitmap } = etiquetaCalibracao(dpi);
     grava(`calibracao-${dpi}.zpl`, etiquetaGF(bitmap, { formato: "z64", x: 0, y: 0, pw: bitmap.largura, ll: bitmap.altura }));
     grava(`calibracao-${dpi}.pbm`, paraPBM(bitmap, `calibracao ${dpi} dpi ${bitmap.largura}x${bitmap.altura} (Kairon Etiquetas)`));
+  }
+
+  {
+    // Levemente maior que 800 x 1200: a largura passa da folga de 16 pontos e o motor antigo reduz.
+    const { bitmap } = etiquetaCalibracao(203, { largura: 832, altura: 1210 });
+    grava("calibracao-203-832x1210.zpl", etiquetaGF(bitmap, { formato: "z64", x: 0, y: 0, pw: bitmap.largura, ll: bitmap.altura }));
   }
 
   grava("hex-comprimido.zpl", etiquetaGF(amostra, { formato: "hexComprimido", ...pos }));

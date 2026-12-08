@@ -9,13 +9,13 @@
 //   horizontais: 3 grupos (1, 2 e 3 pontos), 5 linhas cada, espaço = espessura;
 //   verticais:   3 grupos (1, 2 e 3 pontos), 5 linhas cada, espaço = espessura;
 //   xadrez de 1 ponto e de 2 pontos;
-//   texto "KAIRON 0123456789 CEP 01234-567" em fonte 5x7 própria, 1x e 2x;
+//   texto "KAIRON 0123456789 CEP 00000-000" em fonte 5x7 própria, 1x e 2x;
 //   Code 128 (subconjunto B) de "KAIRON123", módulo 2 (203 dpi) ou 3 (300 dpi), zona quieta de 10 módulos.
 // Devolve { bitmap, regioes } — `regioes` tem as coordenadas (em pontos) de cada elemento.
 
 import { criarBitmap, retangulo } from "./bitmap.js";
 
-export const TEXTO_CALIBRACAO = "KAIRON 0123456789 CEP 01234-567";
+export const TEXTO_CALIBRACAO = "KAIRON 0123456789 CEP 00000-000";
 export const CODIGO_CALIBRACAO = "KAIRON123";
 
 // Pontos por mm. 203 dpi vira 8/mm (padrão Zebra); demais: dpi / 25,4.
