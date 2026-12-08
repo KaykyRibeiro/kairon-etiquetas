@@ -38,7 +38,7 @@ const ARQUIVOS = [
   "img",
 ];
 // Só existem quando o dono criar (ads.txt depende do ID do AdSense).
-const OPCIONAIS = ["ads.txt", "favicon.ico", "site.webmanifest", "guias"];
+const OPCIONAIS = [".htaccess", "ads.txt", "favicon.ico", "site.webmanifest", "guias"];
 // Arquivos de texto conferidos no fim (token/SEU-DOMINIO não podem sobrar).
 const TEXTO = new Set([".html", ".htm", ".css", ".js", ".mjs", ".json", ".txt", ".xml", ".svg", ".webmanifest"]);
 

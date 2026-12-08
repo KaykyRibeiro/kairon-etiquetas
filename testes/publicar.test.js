@@ -315,6 +315,10 @@ test("repositório: publicar gera saída sem token, com conversor/404 fora do si
         assert.ok(!texto.includes("SEU-DOMINIO"), `${arquivo} contém SEU-DOMINIO`);
       }
       assert.ok(ehNoindex(readFileSync(join(saida, "conversor.html"), "utf8")), "conversor.html sem noindex");
+      // Apache da hospedagem: 404 do próprio site e https sempre.
+      const htaccess = readFileSync(join(saida, ".htaccess"), "utf8");
+      assert.match(htaccess, /^ErrorDocument 404 \/404\.html$/m);
+      assert.match(htaccess, /RewriteRule \^ https:\/\/%\{HTTP_HOST\}%\{REQUEST_URI\} \[L,R=301\]/);
       for (const fora of ["testes", "docs", "referencia", "prototipo", "ferramentas", "amostras-privadas", "js/tela.js", "js/zpl.js", "package.json", "img/compartilhar.svg"])
         assert.ok(!existsSync(join(saida, fora)), `${fora} não pode ir ao ar`);
       if (url) {

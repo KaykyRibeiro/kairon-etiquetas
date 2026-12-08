@@ -1,0 +1,15 @@
+# Configuração do Apache (hospedagem do subdomínio). Vai ao ar pelo dist/.
+
+# Página de erro do próprio site em vez da página padrão da hospedagem.
+ErrorDocument 404 /404.html
+
+# Sempre usar https.
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteCond %{HTTPS} !=on
+  RewriteCond %{HTTP:X-Forwarded-Proto} !=https
+  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+</IfModule>
+
+# Não listar o conteúdo das pastas.
+Options -Indexes
