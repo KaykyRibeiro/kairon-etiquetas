@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<!-- CSP SEM ANÚNCIOS (só o próprio site). Ao ligar o AdSense, troque pela "CSP COM ANÚNCIOS" documentada em js/config.js. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'none'; connect-src 'none'; frame-src 'self'; worker-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Como imprimir etiqueta da Shopee na impressora térmica 10×15 — Ajuda | Kairon Etiquetas</title>
+<meta name="description" content="Guia passo a passo: baixar a etiqueta da Shopee para impressora térmica, configurar papel 100 × 150 mm, escala 100%, margens zero, densidade e velocidade, e resolver texto borrado, código de barras que não lê e página em branco.">
+<meta name="theme-color" content="#0A6B4D">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Kairon Etiquetas">
+<meta property="og:title" content="Como imprimir etiqueta da Shopee na impressora térmica 10×15">
+<meta property="og:description" content="Configuração da impressora, problemas comuns e perguntas frequentes.">
+<!-- moldura.js: PRIMEIRO script da página (clássico, síncrono), antes dos anúncios. -->
+<script src="js/moldura.js"></script>
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/estilo.css">
+<script type="module" src="js/anuncios.js"></script>
+</head>
+<body>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+<header class="topo">
+  <div class="topo__interno">
+    <a class="marca" href="./" aria-label="Kairon Etiquetas, página inicial">
+      <svg class="marca__logo" viewBox="0 0 48 48" width="40" height="40" aria-hidden="true" focusable="false">
+        <rect width="48" height="48" rx="12" fill="#0A6B4D"/>
+        <rect x="13" y="7" width="22" height="34" rx="3" fill="#FFFFFF"/>
+        <path d="M13 13V10a3 3 0 0 1 3-3h16a3 3 0 0 1 3 3v3z" fill="#F2A900"/>
+        <rect x="18" y="17" width="4.4" height="18" fill="#13212B"/>
+        <path d="M30.5 17 22.6 26l7.9 9" fill="none" stroke="#13212B" stroke-width="4.4"/>
+      </svg>
+      <span class="marca__nome"><strong>Kairon</strong> Etiquetas</span>
+    </a>
+    <nav class="topo__nav" aria-label="Links principais">
+      <a href="ajuda.html" aria-current="page">Ajuda</a>
+    </nav>
+  </div>
+</header>
+
+<div class="pagina">
+
+  <aside class="anuncio anuncio--lateral anuncio--esq" aria-label="Anúncios">
+    <span class="anuncio__rotulo">Anúncios</span>
+    <div class="anuncio__espaco" data-bloco="esquerda"><span>Espaço publicitário</span></div>
+  </aside>
+
+  <main id="conteudo" class="conteudo artigo" tabindex="-1">
+
+    <section class="abertura" aria-labelledby="titulo">
+      <h1 id="titulo">Como imprimir a etiqueta da Shopee na impressora térmica</h1>
+      <p class="abertura__sub">Guia completo para sair tudo certo em <strong>10 × 15 cm</strong>: do arquivo da Shopee até a etiqueta colada na caixa.</p>
+    </section>
+
+    <nav class="sumario" aria-labelledby="titulo-sumario">
+      <h2 id="titulo-sumario">Nesta página</h2>
+      <ol>
+        <li><a href="#precisa">O que você precisa</a></li>
+        <li><a href="#baixar">Baixar a etiqueta na Shopee</a></li>
+        <li><a href="#usar">Usar o Kairon Etiquetas</a></li>
+        <li><a href="#impressora">Configurar a impressora (uma vez só)</a></li>
+        <li><a href="#janela">Na janela de impressão</a></li>
+        <li><a href="#celular">Imprimir pelo celular ou pelo PDF</a></li>
+        <li><a href="#problemas">Problemas comuns e como resolver</a></li>
+        <li><a href="#perguntas">Perguntas frequentes</a></li>
+      </ol>
+    </nav>
+
+    <h2 id="precisa">1. O que você precisa</h2>
+    <ul>
+      <li>Uma <strong>impressora térmica</strong> de etiquetas, ligada e instalada no computador (o programa da impressora, chamado <em>driver</em>, já instalado).</li>
+      <li>Rolo de etiquetas de <strong>10 × 15 cm</strong> (100 × 150 mm).</li>
+      <li>O arquivo da etiqueta que a Shopee gera para impressora térmica. Ele termina em <strong>.txt</strong>.</li>
+      <li>Um navegador atualizado: Chrome, Edge ou Firefox no computador, ou o navegador do celular.</li>
+    </ul>
+
+    <h2 id="baixar">2. Baixar a etiqueta na Shopee</h2>
+    <p>Na área de vendedor da Shopee, entre nos seus pedidos prontos para envio e peça para imprimir a etiqueta de envio. Na hora de escolher o formato, procure a opção para <strong>impressora térmica</strong>. Esse formato vem como um arquivo <strong>.txt</strong>, que é o que o Kairon lê.</p>
+    <p>Os nomes dos menus da Shopee mudam de tempos em tempos, por isso não mostramos o caminho exato. Se tiver dúvida, procure pela palavra "térmica" na tela de impressão de etiquetas da própria Shopee ou na central de ajuda dela.</p>
+    <div class="cartao">
+      <p><strong>Como saber se baixou o arquivo certo:</strong></p>
+      <ul>
+        <li>O nome do arquivo termina em <strong>.txt</strong> (e não em .pdf, .png ou .jpg).</li>
+        <li>Se você abrir o arquivo no Bloco de Notas, vê um monte de letras e números começando com <strong>^XA</strong>. Isso é normal: é a "receita" da etiqueta, escrita na linguagem que as térmicas usam (chamada ZPL).</li>
+        <li>Se recebeu o arquivo por WhatsApp ou e-mail, <strong>salve no computador</strong> antes de usar.</li>
+      </ul>
+    </div>
+
+    <h2 id="usar">3. Usar o Kairon Etiquetas</h2>
+    <ol>
+      <li>Abra a <a href="./">página do conversor</a>.</li>
+      <li><strong>Arraste</strong> o arquivo .txt para a área indicada, ou clique em <strong>Escolher arquivo</strong>. Pode escolher vários arquivos de uma vez.</li>
+      <li><strong>Confira</strong> as etiquetas que aparecem na tela. Cada uma é uma página de 10 × 15 cm.</li>
+      <li>Clique em <strong>Imprimir</strong> para mandar direto para a impressora, ou em <strong>Baixar PDF</strong> para guardar o arquivo e imprimir depois.</li>
+    </ol>
+    <p>O arquivo é lido <strong>no seu próprio navegador</strong>. Ele não é enviado para nenhum servidor. Veja os detalhes na <a href="privacidade.html">política de privacidade</a>.</p>
+
+    <p class="chamada"><a class="botao botao--principal" href="./">Abrir o conversor</a></p>
+
+    <h2 id="impressora">4. Configurar a impressora (uma vez só)</h2>
+    <p>No Windows, abra <strong>Configurações → Bluetooth e dispositivos → Impressoras e scanners</strong>, clique na sua térmica e depois em <strong>Preferências de impressão</strong>. Os nomes podem mudar um pouco conforme a marca da impressora.</p>
+    <dl class="ajustes">
+      <div><dt>Tamanho do papel</dt><dd>100 × 150 mm (personalizado)</dd></div>
+      <div><dt>Orientação</dt><dd>Retrato (em pé)</dd></div>
+      <div><dt>Densidade / escurecimento</dt><dd>No meio (o padrão)</dd></div>
+      <div><dt>Velocidade</dt><dd>Padrão ou um pouco mais devagar</dd></div>
+      <div><dt>Pontilhado / meio-tom</dt><dd>Desligado</dd></div>
+    </dl>
+
+    <h3>Tamanho do papel: 100 × 150 mm, e não 4 × 6 pol.</h3>
+    <p>Se a lista não tiver "100 × 150 mm" (às vezes aparece como "10 × 15 cm"), crie um <strong>tamanho personalizado</strong> com <strong>largura 100 mm</strong> e <strong>altura 150 mm</strong>.</p>
+    <p class="cuidado"><strong>Não use "4 × 6 pol." (polegadas).</strong> Parece igual, mas é um pouquinho maior. A impressora avança alguns milímetros a mais a cada etiqueta e, no meio do rolo, o desenho começa a "escorregar" para a etiqueta seguinte.</p>
+
+    <h3>Densidade (escurecimento)</h3>
+    <p>Comece com o valor do meio. Se as letras pequenas saírem falhadas ou claras, suba <strong>um nível por vez</strong> e imprima de novo. Se as letras ficarem borradas ou "grudadas", desça um nível. Evite deixar no máximo: além de borrar, desgasta a cabeça de impressão.</p>
+
+    <h3>Velocidade</h3>
+    <p>Mais devagar costuma dar um preto mais firme. Se o código de barras sair falhado, experimente diminuir a velocidade um nível.</p>
+
+    <h3>Pontilhado (dithering, meio-tom, modo foto)</h3>
+    <p>Algumas impressoras têm essa opção para fotos. Para etiqueta, <strong>desligue</strong> (ou escolha "nenhum", "texto" ou "linha"). Com ela ligada, linhas finas viram pontinhos e o código de barras pode não ler.</p>
+
+    <h3>Calibrar o sensor de papel</h3>
+    <p>Se a impressora não para no começo de cada etiqueta, ela precisa "aprender" o tamanho do papel. Em muitas térmicas isso se faz segurando o botão de avançar (FEED) por alguns segundos, com a impressora <strong>já ligada</strong>. Confira no manual da sua.</p>
+    <p class="cuidado"><strong>Cuidado:</strong> não segure o botão enquanto liga a impressora. Em várias marcas isso volta tudo para a configuração de fábrica.</p>
+
+    <h2 id="janela">5. Na janela de impressão</h2>
+    <p>Depois de clicar em <strong>Imprimir</strong> no Kairon, abre a janela de impressão do navegador. No Chrome e no Edge, alguns itens ficam em <strong>Mais configurações</strong>.</p>
+    <dl class="ajustes">
+      <div><dt>Impressora</dt><dd>a sua térmica</dd></div>
+      <div><dt>Papel</dt><dd>100 × 150 mm (não use 4 × 6 pol.)</dd></div>
+      <div><dt>Escala</dt><dd>Personalizado: 100%</dd></div>
+      <div><dt>Margens</dt><dd>Nenhuma</dd></div>
+      <div><dt>Cabeçalhos e rodapés</dt><dd>Desligados</dd></div>
+    </dl>
+    <p><strong>Escala:</strong> no Chrome e no Edge, escolha <strong>Personalizado</strong> e digite <strong>100</strong>. Assim você vê o número na tela e tem certeza. Em leitores de PDF, a opção certa se chama <strong>Tamanho real</strong>.</p>
+    <p class="cuidado"><strong>Nunca</strong> use "Ajustar à página", "Ajustar à área de impressão", "Ajustar" ou "Reduzir páginas grandes". Essas opções encolhem a etiqueta só um pouquinho, mas o bastante para apagar linhas finas e estragar o código de barras.</p>
+    <p class="dica">Dica: imprima <strong>uma</strong> etiqueta de teste antes de mandar o lote inteiro. O navegador costuma lembrar as escolhas para a próxima vez.</p>
+
+    <h2 id="celular">6. Imprimir pelo celular ou pelo PDF</h2>
+    <p>No celular, toque em <strong>Baixar PDF</strong>. Depois abra o PDF no aplicativo da sua impressora (muitas térmicas com Bluetooth têm um) ou mande para o computador ligado à impressora.</p>
+    <p>Ao imprimir o PDF, valem as mesmas regras: papel 100 × 150 mm, escala 100% (ou "Tamanho real"), sem margens e sem "ajustar à página".</p>
+    <p>O PDF também é útil para guardar uma cópia ou imprimir mais tarde, sem precisar abrir o arquivo .txt de novo.</p>
+
+    <h2 id="problemas">7. Problemas comuns e como resolver</h2>
+
+    <div class="problema">
+      <h3>Texto pequeno borrado, falhado ou apagado</h3>
+      <ol>
+        <li>Confira a escala na janela de impressão: tem que ser <strong>100%</strong> (Personalizado: 100, ou Tamanho real). Essa é a causa mais comum.</li>
+        <li>Confira se as margens estão em <strong>Nenhuma</strong>.</li>
+        <li>Confira se o pontilhado (meio-tom) está desligado nas preferências da impressora.</li>
+        <li>Ajuste a densidade um nível por vez: suba se está claro e falhado, desça se está borrado.</li>
+        <li>Tente imprimir pelo PDF (botão <strong>Baixar PDF</strong>) em outro programa, como um leitor de PDF.</li>
+      </ol>
+    </div>
+
+    <div class="problema">
+      <h3>A etiqueta vai "escorregando" (sai cada vez mais para baixo)</h3>
+      <ol>
+        <li>O papel está como <strong>4 × 6 pol.</strong>? Troque para <strong>100 × 150 mm</strong>, nas preferências da impressora e na janela de impressão.</li>
+        <li>Calibre o sensor de papel (veja <a href="#impressora">Configurar a impressora</a>).</li>
+        <li>Confira se o rolo está bem encaixado e saindo reto.</li>
+      </ol>
+    </div>
+
+    <div class="problema">
+      <h3>Sai uma etiqueta em branco a mais</h3>
+      <ol>
+        <li>Margens e cabeçalhos/rodapés ligados aumentam a página e jogam um pedaço para a etiqueta seguinte. Deixe margens em <strong>Nenhuma</strong> e cabeçalhos <strong>desligados</strong>.</li>
+        <li>Confira se o papel é <strong>100 × 150 mm</strong> nos dois lugares (preferências da impressora e janela de impressão).</li>
+        <li>Calibre o sensor de papel.</li>
+      </ol>
+    </div>
+
+    <div class="problema">
+      <h3>O código de barras não lê</h3>
+      <ol>
+        <li>Escala em <strong>100%</strong>, nunca "ajustar à página".</li>
+        <li>Pontilhado desligado.</li>
+        <li>Se as barras saem claras ou com falhas, suba a densidade um nível ou diminua a velocidade. Se saem grossas e grudadas, desça a densidade.</li>
+        <li>Limpe a cabeça de impressão como o manual da impressora indica (normalmente com álcool isopropílico e a impressora desligada).</li>
+      </ol>
+    </div>
+
+    <div class="problema">
+      <h3>Sai um monte de letras e números no lugar da etiqueta</h3>
+      <p>Isso acontece quando o arquivo .txt é mandado direto para a impressora (por exemplo, pelo Bloco de Notas). A impressora imprime o texto da "receita" em vez de desenhar a etiqueta. Use o Kairon: ele desenha a etiqueta antes, e aí sim manda para a impressora.</p>
+    </div>
+
+    <div class="problema">
+      <h3>Saiu cortada, pequena ou fora do lugar</h3>
+      <ol>
+        <li>Confira papel 100 × 150 mm, orientação <strong>retrato</strong>, escala 100% e margens nenhuma.</li>
+        <li>Se o desenho está deslocado para um lado, calibre o sensor e confira se as guias do rolo estão encostadas no papel.</li>
+      </ol>
+    </div>
+
+    <div class="problema">
+      <h3>O Kairon diz que não conseguiu ler o arquivo</h3>
+      <ol>
+        <li>Baixe a etiqueta de novo na Shopee, no formato para <strong>impressora térmica</strong>.</li>
+        <li>Confira se é o arquivo <strong>.txt</strong>, e não o PDF ou uma foto da etiqueta.</li>
+        <li>Se veio por WhatsApp ou e-mail, salve no computador antes e escolha o arquivo salvo.</li>
+      </ol>
+    </div>
+
+    <h2 id="perguntas">8. Perguntas frequentes</h2>
+
+    <details class="pergunta">
+      <summary>O Kairon Etiquetas é gratuito?</summary>
+      <p>Sim. Não precisa de cadastro nem de instalar nada. O site se mantém com anúncios.</p>
+    </details>
+    <details class="pergunta">
+      <summary>Meu arquivo é enviado para algum lugar?</summary>
+      <p>Não. O arquivo é lido e desenhado no seu navegador, num espaço isolado do resto da página. Nem o site nem os anúncios recebem o conteúdo da etiqueta. Detalhes na <a href="privacidade.html">política de privacidade</a>.</p>
+    </details>
+    <details class="pergunta">
+      <summary>Funciona com qualquer impressora térmica?</summary>
+      <p>Funciona com as térmicas que imprimem pelo Windows (ou outro sistema) como uma impressora comum, com papel de 10 × 15 cm. O Kairon manda a etiqueta já desenhada, então a impressora não precisa entender a linguagem ZPL.</p>
+    </details>
+    <details class="pergunta">
+      <summary>Dá para imprimir várias etiquetas de uma vez?</summary>
+      <p>Dá. Se o arquivo tiver várias etiquetas, cada uma sai numa página. Você também pode escolher vários arquivos de uma vez.</p>
+    </details>
+    <details class="pergunta">
+      <summary>Funciona no celular?</summary>
+      <p>Funciona. Toque em <strong>Baixar PDF</strong> e abra o PDF no aplicativo da sua impressora.</p>
+    </details>
+    <details class="pergunta">
+      <summary>Posso usar papel 4 × 6 polegadas?</summary>
+      <p>O Kairon monta cada etiqueta em 10 × 15 cm; papel de 4 × 6 pol. é um pouco maior e pode fazer a etiqueta escorregar. Use 100 × 150 mm.</p>
+    </details>
+    <details class="pergunta">
+      <summary>A etiqueta na tela parece um pouco diferente da impressa. É normal?</summary>
+      <p>A prévia serve para conferir os dados. O tamanho e a nitidez finais dependem da impressora e das configurações acima. Imprima uma de teste para conferir.</p>
+    </details>
+    <details class="pergunta">
+      <summary>O Kairon tem ligação com a Shopee?</summary>
+      <p>Não. É uma ferramenta independente, feita para ajudar vendedores a imprimir as etiquetas.</p>
+    </details>
+
+  </main>
+
+  <aside class="anuncio anuncio--lateral anuncio--dir" aria-label="Anúncios">
+    <span class="anuncio__rotulo">Anúncios</span>
+    <div class="anuncio__espaco" data-bloco="direita"><span>Espaço publicitário</span></div>
+  </aside>
+
+</div>
+
+<aside class="anuncio anuncio--faixa anuncio--baixo" aria-label="Anúncios">
+  <span class="anuncio__rotulo">Anúncios</span>
+  <div class="anuncio__espaco" data-bloco="rodape"><span>Espaço publicitário</span></div>
+</aside>
+
+<footer class="rodape">
+  <nav aria-label="Links do rodapé">
+    <a href="./">Conversor</a>
+    <a href="ajuda.html" aria-current="page">Ajuda</a>
+    <a href="privacidade.html">Privacidade</a>
+  </nav>
+  <p>Kairon Etiquetas é uma ferramenta independente, sem ligação com a Shopee.<br>O arquivo da etiqueta é lido no seu navegador e não é enviado para nenhum servidor.</p>
+</footer>
+</body>
+</html>

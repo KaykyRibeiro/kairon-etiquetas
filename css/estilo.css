@@ -1,0 +1,335 @@
+/* Kairon Etiquetas — moldura (index.html, ajuda.html, privacidade.html, 404.html)
+   Layout, textos, anúncios e aviso de cookies. O conversor (iframe) tem CSS próprio.
+   Larguras: < 768 celular | 768–1199 tablet | ≥ 1200 desktop (laterais 160) | ≥ 1600 (laterais 300)
+   Contrastes medidos: ver prototipo/LEIA-ME.md. O âmbar (--destaque) nunca é cor de texto. */
+
+:root {
+  --tinta: #13212B;           /* texto principal */
+  --suave: #4F5B66;           /* texto secundário */
+  --fundo: #F6F4EF;           /* fundo da página (papel claro) */
+  --superficie: #FFFFFF;      /* cartões */
+  --primaria: #0A6B4D;        /* verde Kairon */
+  --primaria-escura: #07533B; /* hover */
+  --primaria-clara: #E4F2EC;
+  --destaque: #F2A900;        /* âmbar: só decorativo ou fundo com texto --tinta */
+  --destaque-claro: #FFF4D6;
+  --erro: #B42318;
+  --erro-claro: #FDEDEB;
+  --borda: #DDD7CB;           /* borda decorativa */
+  --anuncio: #ECE8DF;         /* fundo do espaço de anúncio */
+  --raio: 14px;
+  --sombra: 0 1px 2px rgba(19, 33, 43, .06), 0 4px 16px rgba(19, 33, 43, .06);
+  --fonte: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+/* ---------- Base ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  font: 16px/1.5 var(--fonte);
+  color: var(--tinta);
+  background: var(--fundo);
+  overflow-wrap: break-word;
+}
+img, svg { max-width: 100%; }
+a { color: var(--primaria); text-underline-offset: 2px; }
+a:hover { color: var(--primaria-escura); }
+
+:focus-visible {
+  outline: 3px solid var(--tinta);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+main:focus { outline: none; }   /* alvo do "pular para o conteúdo" (tabindex=-1) */
+
+.botao {
+  display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
+  min-height: 48px; padding: .7rem 1.4rem;
+  border: 2px solid var(--primaria); border-radius: 12px;
+  background: var(--superficie); color: var(--primaria);
+  font: inherit; font-weight: 700; line-height: 1.2;
+  text-decoration: none; cursor: pointer;
+  transition: background-color .15s, color .15s;
+}
+.botao:hover { background: var(--primaria-clara); color: var(--primaria-escura); }
+.botao--principal { background: var(--primaria); color: #FFFFFF; }
+.botao--principal:hover { background: var(--primaria-escura); border-color: var(--primaria-escura); color: #FFFFFF; }
+
+[hidden] { display: none !important; }
+
+.pular {
+  position: absolute; left: 12px; top: -100px; z-index: 30;
+  padding: .75rem 1rem; border-radius: 10px;
+  background: var(--tinta); color: #FFFFFF; font-weight: 700; text-decoration: none;
+}
+.pular:focus { top: 12px; color: #FFFFFF; }
+
+/* ---------- Cabeçalho ---------- */
+.topo { background: var(--superficie); border-bottom: 1px solid var(--borda); }
+.topo__interno {
+  max-width: 1240px; margin: 0 auto; padding: .6rem 16px;
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+}
+.marca {
+  display: inline-flex; align-items: center; gap: .6rem;
+  min-height: 44px; color: var(--tinta); text-decoration: none;
+}
+.marca:hover { color: var(--tinta); }
+.marca__logo { width: 40px; height: 40px; flex: none; }
+.marca__nome { font-size: 1.25rem; letter-spacing: -.01em; white-space: nowrap; }
+.marca__nome strong { font-weight: 800; }
+.topo__nav { display: flex; gap: .25rem; }
+.topo__nav a {
+  display: inline-flex; align-items: center; min-height: 44px; padding: 0 .75rem;
+  font-weight: 600; border-radius: 10px;
+}
+.topo__nav a[aria-current="page"] { color: var(--tinta); text-decoration-thickness: 2px; }
+
+/* ---------- Grade da página ---------- */
+.pagina { max-width: 880px; margin: 0 auto; padding: 0 16px; }
+.conteudo { min-width: 0; }
+
+.abertura { padding: 1.5rem 0 1rem; }
+.abertura h1 {
+  margin: 0 0 .4rem;
+  font-size: clamp(1.5rem, 1.1rem + 2vw, 2.25rem);
+  line-height: 1.15; letter-spacing: -.02em;
+}
+.abertura__sub { margin: 0; font-size: 1.1rem; color: var(--suave); }
+.abertura__sub strong { color: var(--tinta); }
+
+.conversor-caixa {
+  background: var(--superficie);
+  border: 1px solid var(--borda); border-radius: 20px;
+  box-shadow: var(--sombra);
+  overflow: hidden;
+}
+.conversor {
+  display: block; width: 100%;
+  height: 560px;               /* altura inicial; o conversor informa a altura real */
+  border: 0;
+  background: var(--superficie);
+}
+
+/* ---------- Blocos de conteúdo (index) ---------- */
+.bloco { margin-top: 2.5rem; }
+.bloco h2 { font-size: 1.4rem; line-height: 1.25; margin: 0 0 1rem; letter-spacing: -.01em; }
+.bloco p { margin: 0 0 .75rem; }
+
+.passos {
+  list-style: none; margin: 0; padding: 0;
+  display: grid; gap: 1rem; grid-template-columns: 1fr;
+}
+.passo {
+  display: flex; gap: .9rem; align-items: flex-start;
+  padding: 1rem 1.1rem;
+  background: var(--superficie); border: 1px solid var(--borda); border-radius: var(--raio);
+}
+.passo h3 { margin: 0 0 .2rem; font-size: 1.05rem; }
+.passo p { margin: 0; color: var(--suave); }
+.passo__num {
+  flex: none; display: grid; place-items: center;
+  width: 36px; height: 36px; border-radius: 50%;
+  background: var(--destaque); color: var(--tinta); font-weight: 800;
+}
+
+.ajustes {
+  margin: 0 0 1rem; padding: 0;
+  background: var(--superficie); border: 1px solid var(--borda); border-radius: var(--raio);
+}
+.ajustes div {
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: .25rem 1rem;
+  padding: .7rem 1.1rem; border-top: 1px solid var(--borda);
+}
+.ajustes div:first-child { border-top: 0; }
+.ajustes dt { color: var(--suave); }
+.ajustes dd { margin: 0; font-weight: 700; }
+
+.dica {
+  padding: .75rem 1rem; border-radius: 10px;
+  background: var(--destaque-claro); border-left: 4px solid var(--destaque);
+}
+
+.pergunta {
+  background: var(--superficie); border: 1px solid var(--borda); border-radius: var(--raio);
+  margin-bottom: .6rem;
+}
+.pergunta summary {
+  cursor: pointer; font-weight: 700;
+  min-height: 44px; padding: .75rem 1.1rem;
+  display: flex; align-items: center;
+}
+.pergunta > p, .pergunta > ul, .pergunta > ol { padding: 0 1.1rem .9rem; margin: 0; color: var(--suave); }
+.pergunta > ul, .pergunta > ol { padding-left: 2.4rem; }
+
+/* ---------- Páginas de texto (ajuda, privacidade) ---------- */
+.artigo { padding-bottom: .5rem; }
+.artigo h2 {
+  font-size: 1.4rem; line-height: 1.25; letter-spacing: -.01em;
+  margin: 2.5rem 0 .9rem; scroll-margin-top: 1rem;
+}
+.artigo h3 { font-size: 1.1rem; margin: 1.6rem 0 .5rem; scroll-margin-top: 1rem; }
+.artigo p, .artigo ul, .artigo ol { margin: 0 0 .9rem; }
+.artigo li { margin-bottom: .35rem; }
+.artigo .atualizado { color: var(--suave); font-size: .95rem; }
+
+.cartao {
+  background: var(--superficie); border: 1px solid var(--borda); border-radius: var(--raio);
+  padding: 1rem 1.2rem; margin: 0 0 1rem;
+}
+.cartao > :last-child { margin-bottom: 0; }
+
+.sumario { background: var(--superficie); border: 1px solid var(--borda); border-radius: var(--raio); padding: 1rem 1.2rem; }
+.sumario h2 { margin: 0 0 .5rem; font-size: 1.05rem; }
+.sumario ol { margin: 0; padding-left: 1.4rem; }
+.sumario li { margin: 0; }
+.sumario a { display: inline-block; padding: .45rem 0; min-height: 44px; line-height: 1.6; }
+
+.problema {
+  background: var(--superficie); border: 1px solid var(--borda); border-left: 4px solid var(--primaria);
+  border-radius: var(--raio); padding: 1rem 1.2rem; margin: 0 0 1rem;
+}
+.problema h3 { margin-top: 0; }
+.problema > :last-child { margin-bottom: 0; }
+
+.cuidado {
+  padding: .75rem 1rem; border-radius: 10px; margin: 0 0 1rem;
+  background: var(--erro-claro); border-left: 4px solid var(--erro);
+}
+
+/* Texto que o dono ainda precisa preencher: bem visível */
+.pendente {
+  display: inline-block; padding: .15rem .5rem; border-radius: 6px;
+  background: var(--destaque-claro); border: 2px dashed var(--tinta);
+  color: var(--tinta); font-weight: 800;
+}
+
+.chamada { margin: 1.5rem 0 0; }
+
+/* ---------- Espaços de anúncio ---------- */
+.anuncio { text-align: center; }
+.anuncio__rotulo {
+  display: block; margin-bottom: .3rem;
+  font-size: .75rem; letter-spacing: .06em; text-transform: uppercase; color: var(--suave);
+}
+.anuncio__espaco {
+  display: grid; place-items: center;
+  margin: 0 auto;
+  background: var(--anuncio);
+  outline: 1px dashed #C9C1B1; outline-offset: -1px;   /* contorno sem ocupar espaço: o tamanho reservado é exato */
+  border-radius: 8px;
+  color: var(--suave); font-size: .9rem;
+  overflow: hidden;            /* o anúncio nunca vaza do espaço reservado */
+}
+/* Bloco responsivo com tamanho EXATO por largura de tela, igual ao espaço reservado. */
+.anuncio__ins { display: inline-block; }
+.anuncio--faixa .anuncio__ins { width: 320px; height: 100px; }     /* celular */
+
+/* Faixas: largura fluida, ALTURA FIXA (a página não pula) */
+.anuncio--faixa .anuncio__espaco { width: 100%; max-width: 728px; height: 100px; }   /* celular: 320×100 */
+.anuncio--meio { margin: 2.5rem 0 0; }
+/* Faixa inferior: bem afastada dos links do rodapé */
+.anuncio--baixo { max-width: 880px; margin: 4rem auto 3rem; padding: 0 16px; }
+
+.anuncio--lateral { display: none; }    /* só ≥ 1200px */
+
+/* ---------- Rodapé ---------- */
+.rodape {
+  padding: 1.5rem 16px 2rem;
+  border-top: 1px solid var(--borda); background: var(--superficie);
+  text-align: center; color: var(--suave); font-size: .9rem;
+}
+.rodape nav { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; margin-bottom: .5rem; }
+.rodape nav a {
+  display: inline-flex; align-items: center; min-height: 44px; padding: 0 .9rem;
+  font-weight: 600; font-size: 1rem;
+}
+.rodape p { margin: 0; }
+.pagina + .rodape { margin-top: 2.5rem; }   /* páginas sem faixa de anúncio (404) */
+
+/* ---------- Aviso de cookies (só aparece com anúncios ligados) ---------- */
+/* No FLUXO da página, logo abaixo do cabeçalho: não cobre conteúdo nem anúncio. */
+.aviso-cookies {
+  width: calc(100% - 32px); max-width: 880px;
+  margin: 1rem auto 0;
+  display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1rem;
+  padding: .75rem 1rem;
+  background: var(--superficie); color: var(--tinta);
+  border: 1px solid var(--borda); border-left: 4px solid var(--primaria); border-radius: 12px;
+  font-size: .95rem;
+}
+.aviso-cookies p { margin: 0; flex: 1 1 260px; }
+.aviso-cookies__botoes { display: flex; flex-wrap: wrap; gap: .5rem; }
+.aviso-cookies .botao { min-height: 44px; padding: .5rem 1.1rem; }
+
+/* Arquivo solto fora do quadro do conversor (js/moldura.js) */
+.aviso-soltar {
+  margin: 0 0 .75rem; padding: .6rem 1rem; border-radius: 10px;
+  background: var(--destaque-claro); border-left: 4px solid var(--destaque);
+  font-weight: 700;
+}
+.aviso-soltar:empty { margin: 0; padding: 0; border: 0; }
+
+/* ---------- Celular muito estreito (360px) ---------- */
+@media (max-width: 380px) {
+  .marca__nome { font-size: 1.1rem; }
+  .marca__logo { width: 34px; height: 34px; }
+  .topo__interno { gap: .5rem; }
+  .topo__nav a { padding: 0 .5rem; }
+}
+
+/* ---------- Tablet: 768–1199 ---------- */
+@media (min-width: 768px) {
+  .topo__interno, .pagina { padding-left: 24px; padding-right: 24px; }
+  .abertura { padding: 2.25rem 0 1.25rem; }
+  .passos { grid-template-columns: repeat(3, 1fr); }
+  .passo { flex-direction: column; }
+  .anuncio--faixa .anuncio__espaco { height: 90px; }
+  .anuncio--faixa .anuncio__ins { width: 468px; height: 60px; }     /* tablet: a faixa tem ~705 px */
+  .anuncio--baixo { padding: 0 24px; }
+}
+
+/* ---------- Desktop largo: ≥ 1200 (laterais 160×600) ---------- */
+@media (min-width: 1200px) {
+  .pagina {
+    max-width: none;
+    display: grid;
+    grid-template-columns: 160px minmax(0, 880px) 160px;
+    justify-content: center;
+    column-gap: 48px;              /* vão entre conteúdo e anúncios laterais */
+    align-items: start;
+  }
+  .anuncio--lateral {
+    display: block;
+    position: sticky; top: 24px;
+    margin-top: 1.5rem;
+  }
+  .anuncio--lateral .anuncio__espaco { width: 160px; height: 600px; }
+  .anuncio--lateral .anuncio__ins { width: 160px; height: 600px; }
+  .anuncio--faixa .anuncio__ins { width: 728px; height: 90px; }
+  .anuncio--meio { display: none; }
+}
+
+/* ---------- Desktop muito largo: ≥ 1600 (laterais 300×600) ---------- */
+@media (min-width: 1600px) {
+  .pagina { grid-template-columns: 300px minmax(0, 880px) 300px; }
+  .anuncio--lateral .anuncio__espaco { width: 300px; }
+  .anuncio--lateral .anuncio__ins { width: 300px; }
+  .topo__interno { max-width: 1560px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+/* ---------- Impressão: nada da moldura, nenhum anúncio ----------
+   A impressão real é feita DENTRO do iframe do conversor. Isto é só proteção
+   para quem apertar Ctrl+P na página de fora. */
+@media print {
+  .anuncio, .aviso-cookies, .aviso-soltar, .topo, .rodape, .abertura, .bloco, .pular, .artigo,
+  ins.adsbygoogle, .adsbygoogle, .google-auto-placed, iframe:not(#conversor) { display: none !important; }
+  body { background: #FFFFFF; }
+  .pagina { display: block; padding: 0; max-width: none; }
+  .conversor-caixa { border: 0; box-shadow: none; border-radius: 0; }
+}
