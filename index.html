@@ -5,17 +5,60 @@
 <!-- CSP SEM ANÚNCIOS (só o próprio site). Ao ligar o AdSense, troque pela "CSP COM ANÚNCIOS" documentada em js/config.js. -->
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'none'; connect-src 'none'; frame-src 'self'; worker-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Kairon Etiquetas — imprima a etiqueta da Shopee na térmica 10×15</title>
+<title>Etiqueta Térmica Fácil — imprima a etiqueta da Shopee na térmica 10×15</title>
 <meta name="description" content="Arraste o arquivo .txt da Shopee, confira e imprima em 10 × 15 cm na impressora térmica, ou baixe em PDF. Grátis e sem cadastro. O arquivo não sai do seu computador.">
 <meta name="theme-color" content="#0A6B4D">
+<link rel="canonical" href="__URL_SITE__/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
-<meta property="og:site_name" content="Kairon Etiquetas">
-<meta property="og:title" content="Kairon Etiquetas — imprima a etiqueta da Shopee na térmica 10×15">
+<meta property="og:site_name" content="Etiqueta Térmica Fácil">
+<meta property="og:title" content="Etiqueta Térmica Fácil — imprima a etiqueta da Shopee na térmica 10×15">
 <meta property="og:description" content="Arraste o arquivo .txt da Shopee, confira e imprima em 10 × 15 cm. Grátis, sem cadastro, e o arquivo não sai do seu computador.">
+<meta property="og:url" content="__URL_SITE__/">
+<meta property="og:image" content="__URL_SITE__/img/compartilhar.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Logotipo e nome Etiqueta Térmica Fácil ao lado de uma etiqueta de envio ilustrativa">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="__URL_SITE__/img/compartilhar.png">
 <!-- META DE VERIFICAÇÃO DO ADSENSE: quando o dono tiver o ID, colar aqui
      <meta name="google-adsense-account" content="ca-pub-SEU-NUMERO">  (ver js/config.js) -->
-<!-- moldura.js: PRIMEIRO script da página (clássico, síncrono), antes dos anúncios. -->
+<!-- Dados estruturados (bloco de dados, não executa: a CSP não bloqueia).
+     Só diz o que está escrito nesta página. Sem avaliações (aggregateRating). -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "__URL_SITE__/#site",
+      "name": "Etiqueta Térmica Fácil",
+      "url": "__URL_SITE__/",
+      "inLanguage": "pt-BR"
+    },
+    {
+      "@type": "WebApplication",
+      "@id": "__URL_SITE__/#app",
+      "name": "Etiqueta Térmica Fácil",
+      "url": "__URL_SITE__/",
+      "isPartOf": { "@id": "__URL_SITE__/#site" },
+      "description": "Converte o arquivo .txt (ZPL) da etiqueta da Shopee e imprime em 10 × 15 cm na impressora térmica, ou baixa em PDF. O arquivo é lido no navegador e não é enviado para nenhum servidor.",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Navegador do computador ou do celular",
+      "inLanguage": "pt-BR",
+      "isAccessibleForFree": true,
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "BRL" },
+      "featureList": [
+        "Imprimir a etiqueta da Shopee em 10 × 15 cm na impressora térmica",
+        "Baixar as etiquetas em PDF",
+        "Funciona no celular",
+        "O arquivo não sai do computador"
+      ]
+    }
+  ]
+}
+</script>
+<!-- moldura.js: PRIMEIRO script executável da página (clássico, síncrono), antes dos anúncios. -->
 <script src="js/moldura.js"></script>
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="css/estilo.css">
@@ -26,15 +69,14 @@
 
 <header class="topo">
   <div class="topo__interno">
-    <a class="marca" href="./" aria-label="Kairon Etiquetas, página inicial">
+    <a class="marca" href="./" aria-label="Etiqueta Térmica Fácil, página inicial">
       <svg class="marca__logo" viewBox="0 0 48 48" width="40" height="40" aria-hidden="true" focusable="false">
         <rect width="48" height="48" rx="12" fill="#0A6B4D"/>
-        <rect x="13" y="7" width="22" height="34" rx="3" fill="#FFFFFF"/>
-        <path d="M13 13V10a3 3 0 0 1 3-3h16a3 3 0 0 1 3 3v3z" fill="#F2A900"/>
-        <rect x="18" y="17" width="4.4" height="18" fill="#13212B"/>
-        <path d="M30.5 17 22.6 26l7.9 9" fill="none" stroke="#13212B" stroke-width="4.4"/>
+        <rect x="13" y="7.5" width="22" height="33" rx="3" fill="#FFFFFF"/>
+        <path d="M13 14.5v-4a3 3 0 0 1 3-3h16a3 3 0 0 1 3 3v4z" fill="#F2A900"/>
+        <path d="M17.6 26.4l4.6 4.6 8.4-9.4" fill="none" stroke="#13212B" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
       </svg>
-      <span class="marca__nome"><strong>Kairon</strong> Etiquetas</span>
+      <span class="marca__nome">Etiqueta Térmica <strong>Fácil</strong></span>
     </a>
     <nav class="topo__nav" aria-label="Links principais">
       <a href="ajuda.html">Ajuda</a>
@@ -53,7 +95,7 @@
 
     <section class="abertura" aria-labelledby="titulo">
       <h1 id="titulo">Etiqueta da Shopee pronta para a impressora térmica</h1>
-      <p class="abertura__sub">Arraste o arquivo <strong>.txt</strong>, confira e imprima em <strong>10 × 15 cm</strong>. Grátis, sem cadastro.</p>
+      <p class="abertura__sub">O <strong>Etiqueta Térmica Fácil</strong> converte o arquivo <strong>.txt</strong> da Shopee e imprime em <strong>10&nbsp;×&nbsp;15&nbsp;cm</strong> na térmica, sem enviar o arquivo para nenhum servidor. Grátis e sem cadastro.</p>
     </section>
 
     <!-- Conversor isolado: sem allow-same-origin e sem allow-popups.
@@ -123,14 +165,31 @@
       </details>
       <details class="pergunta">
         <summary>Por que não imprimir o .txt direto?</summary>
-        <p>O Windows não entende esse arquivo: a impressora sai imprimindo letras e números no lugar da etiqueta, e você perde papel. Aqui a etiqueta é desenhada antes de imprimir.</p>
+        <p>O arquivo .txt é a "receita" da etiqueta, escrita na linguagem das impressoras térmicas (chamada ZPL). O Windows não entende esse arquivo: a impressora sai imprimindo letras e números no lugar da etiqueta, e você perde papel. Aqui a etiqueta é desenhada antes de imprimir.</p>
       </details>
       <details class="pergunta">
         <summary>Funciona no celular?</summary>
-        <p>Funciona. No celular, toque em <strong>Baixar PDF</strong> e abra o PDF no aplicativo da sua impressora.</p>
+        <p>Funciona no navegador do computador e do celular, sem instalar nada. No celular, toque em <strong>Baixar PDF</strong> e abra o PDF no aplicativo da sua impressora.</p>
       </details>
       <p><a href="ajuda.html#perguntas">Mais perguntas e respostas</a></p>
+      <p><a href="sobre.html">Quem fez o Etiqueta Térmica Fácil e por quê</a></p>
     </section>
+
+    <!-- GUIAS: seção AUSENTE enquanto não houver nenhum guia publicado
+         (nunca deixe link para página que não existe).
+         Para ativar, quando o primeiro guia existir em guias/<slug>/index.html:
+           1) apague deste comentário tudo até a linha COMEÇO (inclusive);
+           2) apague a linha FIM com o fechamento do comentário;
+           3) troque o exemplo pelo título e o slug reais. Um <li> por guia.
+         Passo a passo completo em ferramentas/modelo-guia.html.
+    COMEÇO
+    <section class="bloco" aria-labelledby="titulo-guias">
+      <h2 id="titulo-guias">Guias</h2>
+      <ul class="guias">
+        <li><a href="guias/SLUG-DO-GUIA/">Título do guia</a></li>
+      </ul>
+    </section>
+    FIM -->
 
   </main>
 
@@ -149,9 +208,10 @@
 <footer class="rodape">
   <nav aria-label="Links do rodapé">
     <a href="ajuda.html">Ajuda</a>
+    <a href="sobre.html">Sobre</a>
     <a href="privacidade.html">Privacidade</a>
   </nav>
-  <p>Kairon Etiquetas é uma ferramenta independente, sem ligação com a Shopee.<br>O arquivo da etiqueta é lido no seu navegador e não é enviado para nenhum servidor.</p>
+  <p>O Etiqueta Térmica Fácil é uma ferramenta independente, sem ligação com a Shopee.<br>O arquivo da etiqueta é lido no seu navegador e não é enviado para nenhum servidor.</p>
 </footer>
 </body>
 </html>

@@ -1,4 +1,4 @@
-/* Kairon Etiquetas — moldura (index.html, ajuda.html, privacidade.html, 404.html)
+/* Etiqueta Térmica Fácil — moldura (index.html, ajuda.html, privacidade.html, sobre.html, 404.html e guias/<slug>/)
    Layout, textos, anúncios e aviso de cookies. O conversor (iframe) tem CSS próprio.
    Larguras: < 768 celular | 768–1199 tablet | ≥ 1200 desktop (laterais 160) | ≥ 1600 (laterais 300)
    Contrastes medidos: ver prototipo/LEIA-ME.md. O âmbar (--destaque) nunca é cor de texto. */
@@ -8,7 +8,7 @@
   --suave: #4F5B66;           /* texto secundário */
   --fundo: #F6F4EF;           /* fundo da página (papel claro) */
   --superficie: #FFFFFF;      /* cartões */
-  --primaria: #0A6B4D;        /* verde Kairon */
+  --primaria: #0A6B4D;        /* verde da marca */
   --primaria-escura: #07533B; /* hover */
   --primaria-clara: #E4F2EC;
   --destaque: #F2A900;        /* âmbar: só decorativo ou fundo com texto --tinta */
@@ -78,7 +78,8 @@ main:focus { outline: none; }   /* alvo do "pular para o conteúdo" (tabindex=-1
 .marca:hover { color: var(--tinta); }
 .marca__logo { width: 40px; height: 40px; flex: none; }
 .marca__nome { font-size: 1.25rem; letter-spacing: -.01em; white-space: nowrap; }
-.marca__nome strong { font-weight: 800; }
+.marca__nome { font-weight: 700; }
+.marca__nome strong { font-weight: 800; color: var(--primaria); }
 .topo__nav { display: flex; gap: .25rem; }
 .topo__nav a {
   display: inline-flex; align-items: center; min-height: 44px; padding: 0 .75rem;
@@ -205,7 +206,31 @@ main:focus { outline: none; }   /* alvo do "pular para o conteúdo" (tabindex=-1
   color: var(--tinta); font-weight: 800;
 }
 
+.pendente--bloco { display: block; padding: 1rem 1.1rem; line-height: 1.5; }
+
 .chamada { margin: 1.5rem 0 0; }
+
+/* Trilha (Início › Página): igual ao BreadcrumbList do JSON-LD */
+.trilha { padding-top: 1rem; font-size: .95rem; }
+.trilha ol { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; align-items: center; }
+.trilha li { margin: 0; display: flex; align-items: center; }
+.trilha li + li::before { content: "›"; padding: 0 .4rem; color: var(--suave); }
+.trilha a { display: inline-flex; align-items: center; min-height: 32px; }
+.trilha a[aria-current="page"] { color: var(--tinta); text-decoration: none; }
+.abertura--artigo { padding-top: .5rem; padding-bottom: .25rem; }
+
+/* Lista de guias (index.html, só quando houver guia publicado) */
+.guias { margin: 0 0 1rem; padding-left: 1.3rem; }
+.guias li { margin-bottom: .35rem; }
+.guias a { display: inline-block; padding: .45rem 0; }
+
+/* Fotos dos guias: largura fluida, proporção reservada pelo width/height do <img> */
+.foto { margin: 0 0 1.2rem; }
+.foto img {
+  display: block; width: 100%; height: auto;
+  border: 1px solid var(--borda); border-radius: var(--raio); background: var(--superficie);
+}
+.foto figcaption { margin-top: .4rem; color: var(--suave); font-size: .95rem; }
 
 /* ---------- Espaços de anúncio ---------- */
 .anuncio { text-align: center; }
@@ -273,7 +298,7 @@ main:focus { outline: none; }   /* alvo do "pular para o conteúdo" (tabindex=-1
 
 /* ---------- Celular muito estreito (360px) ---------- */
 @media (max-width: 380px) {
-  .marca__nome { font-size: 1.1rem; }
+  .marca__nome { font-size: 1.05rem; }
   .marca__logo { width: 34px; height: 34px; }
   .topo__interno { gap: .5rem; }
   .topo__nav a { padding: 0 .5rem; }

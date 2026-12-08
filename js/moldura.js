@@ -1,4 +1,4 @@
-// Kairon Etiquetas — moldura (index.html, ajuda.html, privacidade.html).
+// Etiqueta Térmica Fácil — moldura (index.html, ajuda.html, privacidade.html, sobre.html, guias).
 // Script CLÁSSICO e SÍNCRONO no <head>: tem que ser o PRIMEIRO script da página,
 // antes de js/anuncios.js e do AdSense.
 //

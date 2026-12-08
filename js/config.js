@@ -1,4 +1,4 @@
-// Kairon Etiquetas — configuração dos anúncios (Google AdSense).
+// Etiqueta Térmica Fácil — configuração dos anúncios (Google AdSense).
 //
 // ESTE É O ÚNICO ARQUIVO ONDE FICA O ID DO ADSENSE (além da meta de verificação,
 // veja o passo 3 abaixo). Enquanto `adsenseCliente` estiver vazio:
@@ -11,8 +11,10 @@
 //        adsenseCliente: "ca-pub-0000000000000000"   (o seu, do painel do AdSense)
 //        blocos: IDs numéricos dos blocos de anúncio ("data-ad-slot"), ex.: "1234567890".
 //      Bloco vazio = aquele espaço continua como "Espaço publicitário".
-//   2. Troque a CSP no <head> de index.html, ajuda.html e privacidade.html
-//      (o 404.html não tem anúncios e fica como está) pela "CSP COM ANÚNCIOS" abaixo (a atual bloqueia tudo que não é do próprio site).
+//   2. Troque a CSP no <head> de index.html, ajuda.html, privacidade.html, sobre.html
+//      e de cada guia (guias/<slug>/index.html; e também em ferramentas/modelo-guia.html)
+//      pela "CSP COM ANÚNCIOS" abaixo (a atual bloqueia tudo que não é do próprio site).
+//      O 404.html não tem anúncios e fica como está.
 //   3. Cole no <head> do index.html, no lugar marcado com o comentário
 //      "META DE VERIFICAÇÃO DO ADSENSE", a linha:
 //        <meta name="google-adsense-account" content="ca-pub-0000000000000000">
@@ -32,7 +34,7 @@
 //   - o AdSense injeta estilos inline, por isso 'unsafe-inline' só em style-src;
 //   - NUNCA use 'unsafe-inline' nem 'unsafe-eval' em script-src;
 //   - o conversor (iframe) tem CSP própria rígida e NÃO é afetado por esta.
-// Procedimento ao ligar: abra as 3 páginas no Chrome, no Firefox e no celular e olhe o
+// Procedimento ao ligar: abra as páginas no Chrome, no Firefox e no celular e olhe o
 // console (F12) por avisos de violação de CSP durante alguns dias. Domínios regionais
 // (ex.: google.com.br) só entram na lista se aparecerem nesses avisos.
 //
@@ -41,7 +43,7 @@
 //
 // NUNCA coloque aqui ID inventado ou de outra pessoa.
 
-export const KAIRON_CONFIG = Object.freeze({
+export const CONFIG_SITE = Object.freeze({
   adsenseCliente: "",
   blocos: Object.freeze({
     esquerda: "",   // lateral esquerda (só em telas ≥ 1200 px): 160×600 ou 300×600

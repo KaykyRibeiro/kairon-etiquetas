@@ -1,5 +1,5 @@
-// Kairon Etiquetas — anúncios e aviso de cookies da MOLDURA.
-// Roda só na página de fora (index, ajuda, privacidade). Não tem acesso ao conversor,
+// Etiqueta Térmica Fácil — anúncios e aviso de cookies da MOLDURA.
+// Roda só na página de fora (index, ajuda, privacidade, sobre e guias). Não tem acesso ao conversor,
 // que fica num iframe isolado: nenhum dado de etiqueta passa por aqui.
 //
 // Sem ID em js/config.js: não carrega nada externo e não mostra aviso de cookies.
@@ -13,13 +13,14 @@
 //   - mostra o aviso de cookies no fluxo da página (logo abaixo do cabeçalho).
 // Anúncios automáticos devem ficar DESLIGADOS no painel do AdSense (só blocos).
 
-import { KAIRON_CONFIG } from "./config.js";
+import { CONFIG_SITE } from "./config.js";
 
 const FORMATO_CLIENTE = /^ca-pub-\d{10,20}$/;
 const FORMATO_BLOCO = /^\d{5,20}$/;
 
 // ---------- Escolha do usuário sobre cookies (só na moldura) ----------
 // Valores: "entendi" | "nao-personalizados". Nada da etiqueta é guardado.
+// A chave mantém o nome antigo de propósito: trocar apagaria a escolha de quem já visitou.
 const CHAVE_AVISO = "kairon-aviso-cookies";
 const ESCOLHAS = ["entendi", "nao-personalizados"];
 
@@ -68,7 +69,8 @@ function mostrarAvisoCookies() {
   const texto = document.createElement("p");
   texto.append("Este site mostra anúncios do Google, que usam cookies. O arquivo da sua etiqueta continua só no seu computador. ");
   const link = document.createElement("a");
-  link.href = "privacidade.html#anuncios";
+  // Relativo a este arquivo (js/), e não à página: funciona também nos guias (guias/<slug>/).
+  link.href = new URL("../privacidade.html#anuncios", import.meta.url).href;
   link.textContent = "Saiba mais";
   texto.append(link, ".");
 
@@ -113,14 +115,14 @@ function ligarBotaoRever() {
 }
 
 // ---------- Início ----------
-const cliente = KAIRON_CONFIG.adsenseCliente;
+const cliente = CONFIG_SITE.adsenseCliente;
 if (typeof cliente === "string" && FORMATO_CLIENTE.test(cliente)) {
   const escolha = lerEscolha();
   const fila = (window.adsbygoogle = window.adsbygoogle || []);
   if (escolha === "nao-personalizados") fila.requestNonPersonalizedAds = 1;   // antes de qualquer push
 
   carregarScriptAdsense(cliente);
-  preencherEspacos(cliente, KAIRON_CONFIG.blocos || {}, fila);
+  preencherEspacos(cliente, CONFIG_SITE.blocos || {}, fila);
   if (!ESCOLHAS.includes(escolha)) mostrarAvisoCookies();
   ligarBotaoRever();
 }
