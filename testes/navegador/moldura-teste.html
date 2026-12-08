@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Moldura de teste (só para testes/navegador)</title>
+</head>
+<body>
+<!-- Usada só quando index.html não existe: o iframe nas mesmas condições da moldura real. -->
+<iframe id="conversor" src="../../conversor.html" title="Conversor de etiquetas"
+  sandbox="allow-scripts allow-modals allow-downloads" allow="focus-without-user-activation" width="900" height="600"></iframe>
+<script>
+  var quadro = document.getElementById("conversor");
+  window.addEventListener("message", function (e) {
+    if (e.source !== quadro.contentWindow) return;
+    var d = e.data;
+    if (!d || d.tipo !== "altura" || !Number.isInteger(d.valor) || d.valor < 300 || d.valor > 20000) return;
+    quadro.style.height = d.valor + "px";
+  });
+</script>
+</body>
+</html>

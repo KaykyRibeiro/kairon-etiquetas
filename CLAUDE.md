@@ -18,7 +18,8 @@ Página única que lê etiquetas **ZPL** (arquivo `.txt` da Shopee) **no navegad
 - Toda mudança no motor vem com teste.
 - `js/` nunca importa de `testes/` nem de `referencia/`.
 - Publicação: só os arquivos do site vão ao ar (nunca `referencia/`, `testes/`, `docs/`).
-- O ID do AdSense fica **só** em `js/config.js`. Nunca colocar ID, domínio ou dado pessoal do dono sem ele passar.
+- O ID do AdSense fica em `js/config.js`; as únicas exceções inevitáveis são a meta de verificação no `<head>` do `index.html` e o `ads.txt` na raiz. Nunca colocar ID, domínio ou dado pessoal do dono sem ele passar.
+- Os anúncios ficam só na moldura. O conversor (`conversor.html` + `js/conversor.js`, montado por `npm run montar`) nunca carrega nada de terceiros.
 - **Nunca** versionar etiqueta real: amostras reais só em `amostras-privadas/` (ignorada pelo git).
 
 ## Estrutura de pastas
