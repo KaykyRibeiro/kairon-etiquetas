@@ -17,3 +17,6 @@ desktop.ini
 
 # Configurações locais do Claude Code
 .claude/settings.local.json
+
+# Pasta gerada para publicação
+_site/
