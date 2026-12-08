@@ -1,4 +1,4 @@
-/* Kairon Etiquetas — conversor (conversor.html, dentro do iframe isolado).
+/* Etiqueta Térmica Fácil — conversor (conversor.html, dentro do iframe isolado).
    Base (cores, botões, foco) + estados vazio | carregando | erro | pronto (data-estado no <body>).
    Arquivo único e sem nada embutido no HTML: a CSP do conversor só aceita style-src 'self'.
    Cores e contrastes: prototipo/LEIA-ME.md. */
@@ -9,7 +9,7 @@
   --suave: #4F5B66;          /* texto secundário */
   --fundo: #F6F4EF;          /* fundo da página (papel claro) */
   --superficie: #FFFFFF;     /* cartões */
-  --primaria: #0A6B4D;       /* verde Kairon: botões e destaques */
+  --primaria: #0A6B4D;       /* verde da marca: botões e destaques */
   --primaria-escura: #07533B;/* hover/pressionado */
   --primaria-clara: #E4F2EC; /* fundo da área de soltar ativa */
   --destaque: #F2A900;       /* âmbar: só decorativo ou com texto --tinta */

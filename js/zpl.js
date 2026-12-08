@@ -20,7 +20,7 @@ export const CUSTO_MINIMO_IMAGEM = 1024; // bytes contados por imagem, mesmo min
 
 export const MSG_NENHUMA = "Nenhuma etiqueta encontrada. Confira se é o arquivo .txt da etiqueta.";
 export const MSG_COMANDOS =
-  "Este ZPL é desenhado por comandos (texto/código de barras). Por enquanto o Kairon só abre etiquetas em formato de imagem, como as da Shopee.";
+  "Este ZPL é desenhado por comandos (texto/código de barras). Por enquanto o site só abre etiquetas em formato de imagem, como as da Shopee.";
 export const MSG_MUITAS = "O arquivo tem mais de " + MAX_ETIQUETAS + " etiquetas. Divida em arquivos menores.";
 export const MSG_ARQUIVO_GRANDE = "O arquivo é grande demais para abrir com segurança.";
 
@@ -176,7 +176,7 @@ async function lerZplInterno(texto, dpiForcado) {
         reservar(p[2]);
         guardadas.set(nome, await decodificarImagem({ total: p[2], porLinha: p[3], dados: p[4] }));
       } else if (cod === "DB" || cod === "DU" || cod === "DY") {
-        throw new ErroEtiqueta("Este arquivo usa um formato de fonte ou imagem que o Kairon ainda não abre.");
+        throw new ErroEtiqueta("Este arquivo usa um formato de fonte ou imagem que o site ainda não abre.");
       }
       // demais comandos "~" (~SD, ~JA...) não afetam o desenho
       continue;
@@ -224,7 +224,7 @@ async function lerZplInterno(texto, dpiForcado) {
         if (!p) throw new ErroEtiqueta("Comando de imagem (^GF) incompleto. Baixe o arquivo novamente.");
         const tipo = p[1].toUpperCase();
         if (tipo !== "A")
-          throw new ErroEtiqueta("Este arquivo usa imagem em formato binário (^GF" + tipo + "), que o Kairon ainda não abre.");
+          throw new ErroEtiqueta("Este arquivo usa imagem em formato binário (^GF" + tipo + "), que o site ainda não abre.");
         // Fora de ^XA ... ^XZ a imagem não é impressa: nem decodifica.
         if (!atual) break;
         // c = total de bytes da imagem (largura x altura); b é o que foi transmitido.
@@ -239,7 +239,7 @@ async function lerZplInterno(texto, dpiForcado) {
         const mx = p[1] == null || p[1].trim() === "" ? 1 : inteiro(p[1], 1);
         const my = p[2] == null || p[2].trim() === "" ? 1 : inteiro(p[2], 1);
         if (mx !== 1 || my !== 1)
-          throw new ErroEtiqueta("Esta etiqueta amplia a imagem (^XG com ampliação diferente de 1), o que o Kairon ainda não faz.");
+          throw new ErroEtiqueta("Esta etiqueta amplia a imagem (^XG com ampliação diferente de 1), o que o site ainda não faz.");
         const img = guardadas.get(nome);
         if (!img) throw new ErroEtiqueta("A etiqueta chama uma imagem que não está no arquivo. Baixe o arquivo novamente.");
         posicionar(img);

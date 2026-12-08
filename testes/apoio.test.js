@@ -310,8 +310,8 @@ for (const [dpi, l, a, modulo] of [[203, 800, 1200, 2], [300, 1181, 1772, 3]]) {
 
 // ---------- Fixtures ----------
 test("gerar-fixtures é determinístico e as fixtures do repositório estão atualizadas", () => {
-  const p1 = mkdtempSync(join(tmpdir(), "kairon-fx-"));
-  const p2 = mkdtempSync(join(tmpdir(), "kairon-fx-"));
+  const p1 = mkdtempSync(join(tmpdir(), "etf-fx-"));
+  const p2 = mkdtempSync(join(tmpdir(), "etf-fx-"));
   try {
     const n1 = gerarFixtures(p1), n2 = gerarFixtures(p2);
     assert.deepEqual(n1, n2);

@@ -42,7 +42,7 @@ async function paginasDe(...nomes) {
 }
 
 test("png: crc32 igual ao do zlib", () => {
-  for (const t of ["", "IEND", "123456789", "Kairon Etiquetas"]) {
+  for (const t of ["", "IEND", "123456789", "Etiqueta Térmica Fácil"]) {
     const b = new TextEncoder().encode(t);
     assert.equal(crc32(b), crc32Node(b));
   }

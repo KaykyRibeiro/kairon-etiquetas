@@ -265,7 +265,7 @@ async function baixar(cdp, ctx, pastaDownload, eventos, nomesFixture, rotulo) {
     || eventos.slice(antes).find(e => e.metodo === "Browser.downloadProgress" && e.p.state === "canceled"), 15000);
   ok(fim.p.state === "completed", `${rotulo}: download do PDF terminou`, fim.p.state);
   const comeco = eventos.slice(antes).find(e => e.metodo === "Browser.downloadWillBegin");
-  ok(comeco && comeco.p.suggestedFilename === "etiquetas-kairon.pdf", `${rotulo}: nome sugerido etiquetas-kairon.pdf`, comeco?.p.suggestedFilename);
+  ok(comeco && comeco.p.suggestedFilename === "etiquetas-termica-facil.pdf", `${rotulo}: nome sugerido etiquetas-termica-facil.pdf`, comeco?.p.suggestedFilename);
   ok(comeco && comeco.p.url.startsWith("blob:"), `${rotulo}: o PDF vem de uma URL blob: local (não da rede)`, comeco?.p.url);
   const caminho = join(pastaDownload, fim.p.guid);
   const baixado = await esperarAte("arquivo baixado no disco", () => existsSync(caminho) && readFileSync(caminho));
@@ -570,8 +570,8 @@ function conferirRede(abas, base) {
 async function principal() {
   const servidor = URL_BASE ? null : await iniciarServidor();
   const base = URL_BASE ? URL_BASE.href.slice(0, -1) : "http://127.0.0.1:" + servidor.address().port;
-  const perfil = mkdtempSync(join(tmpdir(), "kairon-chrome-"));
-  const pastaDownload = mkdtempSync(join(tmpdir(), "kairon-download-"));
+  const perfil = mkdtempSync(join(tmpdir(), "etf-chrome-"));
+  const pastaDownload = mkdtempSync(join(tmpdir(), "etf-download-"));
   let chrome, cdp;
   try {
     chrome = await abrirChrome(perfil);

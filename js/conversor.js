@@ -194,7 +194,7 @@ const CUSTO_MINIMO_IMAGEM = 1024; // bytes contados por imagem, mesmo minúscula
 
 const MSG_NENHUMA = "Nenhuma etiqueta encontrada. Confira se é o arquivo .txt da etiqueta.";
 const MSG_COMANDOS =
-  "Este ZPL é desenhado por comandos (texto/código de barras). Por enquanto o Kairon só abre etiquetas em formato de imagem, como as da Shopee.";
+  "Este ZPL é desenhado por comandos (texto/código de barras). Por enquanto o site só abre etiquetas em formato de imagem, como as da Shopee.";
 const MSG_MUITAS = "O arquivo tem mais de " + MAX_ETIQUETAS + " etiquetas. Divida em arquivos menores.";
 const MSG_ARQUIVO_GRANDE = "O arquivo é grande demais para abrir com segurança.";
 
@@ -350,7 +350,7 @@ async function lerZplInterno(texto, dpiForcado) {
         reservar(p[2]);
         guardadas.set(nome, await decodificarImagem({ total: p[2], porLinha: p[3], dados: p[4] }));
       } else if (cod === "DB" || cod === "DU" || cod === "DY") {
-        throw new ErroEtiqueta("Este arquivo usa um formato de fonte ou imagem que o Kairon ainda não abre.");
+        throw new ErroEtiqueta("Este arquivo usa um formato de fonte ou imagem que o site ainda não abre.");
       }
       // demais comandos "~" (~SD, ~JA...) não afetam o desenho
       continue;
@@ -398,7 +398,7 @@ async function lerZplInterno(texto, dpiForcado) {
         if (!p) throw new ErroEtiqueta("Comando de imagem (^GF) incompleto. Baixe o arquivo novamente.");
         const tipo = p[1].toUpperCase();
         if (tipo !== "A")
-          throw new ErroEtiqueta("Este arquivo usa imagem em formato binário (^GF" + tipo + "), que o Kairon ainda não abre.");
+          throw new ErroEtiqueta("Este arquivo usa imagem em formato binário (^GF" + tipo + "), que o site ainda não abre.");
         // Fora de ^XA ... ^XZ a imagem não é impressa: nem decodifica.
         if (!atual) break;
         // c = total de bytes da imagem (largura x altura); b é o que foi transmitido.
@@ -413,7 +413,7 @@ async function lerZplInterno(texto, dpiForcado) {
         const mx = p[1] == null || p[1].trim() === "" ? 1 : inteiro(p[1], 1);
         const my = p[2] == null || p[2].trim() === "" ? 1 : inteiro(p[2], 1);
         if (mx !== 1 || my !== 1)
-          throw new ErroEtiqueta("Esta etiqueta amplia a imagem (^XG com ampliação diferente de 1), o que o Kairon ainda não faz.");
+          throw new ErroEtiqueta("Esta etiqueta amplia a imagem (^XG com ampliação diferente de 1), o que o site ainda não faz.");
         const img = guardadas.get(nome);
         if (!img) throw new ErroEtiqueta("A etiqueta chama uma imagem que não está no arquivo. Baixe o arquivo novamente.");
         posicionar(img);
@@ -913,14 +913,14 @@ const { gerarPng } = modulos.png;
 
 const MSG_GENERICA = "Não foi possível ler o arquivo. Baixe o arquivo novamente e tente de novo.";
 const MSG_NAVEGADOR = "Este navegador é antigo demais para o conversor. Atualize o navegador (Chrome, Edge, Firefox ou Safari) e abra a página de novo.";
-const MSG_DIRETO = "Esta parte do site funciona dentro da página inicial do Kairon Etiquetas.";
+const MSG_DIRETO = "Esta parte do site funciona dentro da página inicial do Etiqueta Térmica Fácil.";
 const MSG_ARQUIVOS = "Escolha no máximo 50 arquivos de uma vez.";
 const MSG_MEMORIA = "Etiquetas demais para abrir de uma vez. Divida em arquivos menores.";
 const MAX_ARQUIVOS = 50;
 const PREVIA_LOTE = 24;       // prévias por vez: 300 etiquetas no celular não viram 300 imagens de uma vez
 const ALTURA_MIN = 300;       // limites que a moldura aceita
 const ALTURA_MAX = 20000;
-const NOME_PDF = "etiquetas-kairon.pdf";
+const NOME_PDF = "etiquetas-termica-facil.pdf";
 
 const $ = id => document.getElementById(id);
 const corpo = document.body;

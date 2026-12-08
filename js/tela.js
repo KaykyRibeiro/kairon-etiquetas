@@ -15,14 +15,14 @@ import { gerarPng } from "./png.js";
 
 const MSG_GENERICA = "Não foi possível ler o arquivo. Baixe o arquivo novamente e tente de novo.";
 const MSG_NAVEGADOR = "Este navegador é antigo demais para o conversor. Atualize o navegador (Chrome, Edge, Firefox ou Safari) e abra a página de novo.";
-const MSG_DIRETO = "Esta parte do site funciona dentro da página inicial do Kairon Etiquetas.";
+const MSG_DIRETO = "Esta parte do site funciona dentro da página inicial do Etiqueta Térmica Fácil.";
 const MSG_ARQUIVOS = "Escolha no máximo 50 arquivos de uma vez.";
 const MSG_MEMORIA = "Etiquetas demais para abrir de uma vez. Divida em arquivos menores.";
 const MAX_ARQUIVOS = 50;
 const PREVIA_LOTE = 24;       // prévias por vez: 300 etiquetas no celular não viram 300 imagens de uma vez
 const ALTURA_MIN = 300;       // limites que a moldura aceita
 const ALTURA_MAX = 20000;
-const NOME_PDF = "etiquetas-kairon.pdf";
+const NOME_PDF = "etiquetas-termica-facil.pdf";
 
 const $ = id => document.getElementById(id);
 const corpo = document.body;

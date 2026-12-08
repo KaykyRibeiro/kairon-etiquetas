@@ -48,7 +48,7 @@ Etiqueta = {
   - Os comandos de mídia (`^MM`, `^MN`, `^MT`, `^MD`, `~SD`, `^PR`, `^CI`, `^PM`, `^LR`) são ignorados.
 - `^PQ n`: a etiqueta é repetida n vezes, com no máximo 300 etiquetas por arquivo. A repetição pode ser referência ao mesmo objeto.
 - Bloco `^XA…^XZ` sem imagem não vira etiqueta.
-- **ZPL desenhado por comandos** (`^FD`, `^FV`, `^SN`, `^GB`, `^GC`, `^GD`, `^GE`, `^GS`, `^B*`, `^A*`, `^IM`, `^XF`) é recusado com mensagem clara: "Este ZPL é desenhado por comandos (texto/código de barras). Por enquanto o Kairon só abre etiquetas em formato de imagem, como as da Shopee."
+- **ZPL desenhado por comandos** (`^FD`, `^FV`, `^SN`, `^GB`, `^GC`, `^GD`, `^GE`, `^GS`, `^B*`, `^A*`, `^IM`, `^XF`) é recusado com mensagem clara: "Este ZPL é desenhado por comandos (texto/código de barras). Por enquanto o site só abre etiquetas em formato de imagem, como as da Shopee."
 - Arquivo vazio ou sem etiqueta: `ErroEtiqueta("Nenhuma etiqueta encontrada. Confira se é o arquivo .txt da etiqueta.")`.
 - **Detecção de DPI** quando `dpi` não é forçado: usa `^PW` se houver, senão a largura da maior imagem. Até 900 pontos é 203; de 901 a 1400 é 300; acima disso é 600. O resultado vai em `avisos` quando é incerto.
 
@@ -88,7 +88,7 @@ export async function gerarPdf(bitmaps)
 - Imagem: `/ImageMask true`, `/BitsPerComponent 1`, `/Width` e `/Height` iguais aos do bitmap, `/Interpolate false` e `/Filter /FlateDecode` via `CompressionStream("deflate")`, no formato zlib. Com ImageMask, bit 0 pinta, então `/Decode [1 0]` faz 1 = preto pintar. O desenho é feito em preto (`0 g`).
 - A imagem ocupa a página inteira: `q L 0 0 A 0 0 cm /Im0 Do Q`.
 - Bitmaps repetidos (mesmo objeto, vindo de `^PQ`) reutilizam o mesmo XObject.
-- Tabela `xref` com offsets corretos e `trailer` com `/Root` e `/Size`. Sem fontes, sem JavaScript, sem metadados pessoais. `/Producer (Kairon Etiquetas)` é opcional.
+- Tabela `xref` com offsets corretos e `trailer` com `/Root` e `/Size`. Sem fontes, sem JavaScript, sem metadados pessoais. `/Producer (Etiqueta Térmica Fácil)` é opcional.
 - Determinístico: as mesmas entradas geram os mesmos bytes (sem data no PDF).
 
 ## Acréscimos feitos durante a implementação

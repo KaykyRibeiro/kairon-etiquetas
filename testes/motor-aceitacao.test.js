@@ -272,7 +272,7 @@ test("aceitação: formato-shopee — 2 etiquetas, corte de 6 colunas de cada la
 
 const MSG_VAZIO = "Nenhuma etiqueta encontrada. Confira se é o arquivo .txt da etiqueta.";
 const MSG_CORROMPIDA = "A imagem da etiqueta está corrompida. Baixe o arquivo novamente.";
-const MSG_COMANDOS = "Este ZPL é desenhado por comandos (texto/código de barras). Por enquanto o Kairon só abre etiquetas em formato de imagem, como as da Shopee.";
+const MSG_COMANDOS = "Este ZPL é desenhado por comandos (texto/código de barras). Por enquanto o site só abre etiquetas em formato de imagem, como as da Shopee.";
 
 // Roda o pipeline inteiro (ler + montar) e devolve o erro (ou null).
 async function erroDe(nome) {
