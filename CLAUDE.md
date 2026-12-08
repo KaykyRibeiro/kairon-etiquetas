@@ -1,6 +1,8 @@
-# Kairon Etiquetas — regras do projeto
+# Etiqueta Térmica Fácil — regras do projeto
 
 ## Objetivo
+Site oficial: **https://etiquetatermicafacil.kaironn.com** (hospedagem própria do dono).
+
 Página única que lê etiquetas **ZPL** (arquivo `.txt` da Shopee) **no navegador**, desenha as etiquetas e imprime (ou baixa em PDF) em **10 × 15 cm (100 × 150 mm)**, uma por página, em impressora térmica. Prioridade nº 1: **qualidade de impressão** (texto pequeno nítido e código de barras legível).
 
 ## Promessa de privacidade (sagrada)
@@ -17,7 +19,8 @@ Página única que lê etiquetas **ZPL** (arquivo `.txt` da Shopee) **no navegad
 - **Nunca** reamostrar o bitmap com vizinho mais próximo em escala não inteira.
 - Toda mudança no motor vem com teste.
 - `js/` nunca importa de `testes/` nem de `referencia/`.
-- Publicação: só os arquivos do site vão ao ar (nunca `referencia/`, `testes/`, `docs/`).
+- Publicação: só os arquivos do site vão ao ar (nunca `referencia/`, `testes/`, `docs/`, `ferramentas/`, `prototipo/`).
+- SEO: regras em `docs/contrato-seo.md`. O endereço do site fica **só** em `ferramentas/site.json`; nas páginas, URLs absolutas do próprio site usam o token `__URL_SITE__` (sem barra no fim), trocado pelo `ferramentas/publicar.js`. Páginas que não devem aparecer no Google levam `<meta name="robots" content="noindex">` e ficam fora do sitemap.
 - O ID do AdSense fica em `js/config.js`; as únicas exceções inevitáveis são a meta de verificação no `<head>` do `index.html` e o `ads.txt` na raiz. Nunca colocar ID, domínio ou dado pessoal do dono sem ele passar.
 - Os anúncios ficam só na moldura. O conversor (`conversor.html` + `js/conversor.js`, montado por `npm run montar`) nunca carrega nada de terceiros.
 - **Nunca** versionar etiqueta real: amostras reais só em `amostras-privadas/` (ignorada pelo git).
@@ -28,14 +31,23 @@ index.html            moldura: layout, textos e anúncios
 conversor.html        conversor isolado (iframe sandbox)
 privacidade.html      política de privacidade
 ajuda.html            guia da impressora + perguntas frequentes
+sobre.html            quem fez e por quê (texto do dono)
+404.html              página não encontrada (noindex)
+guias/<slug>/index.html  guias publicados (texto do dono; modelo em ferramentas/modelo-guia.html)
 ads.txt               só quando o dono passar o ID do AdSense
-css/estilo.css
+css/estilo.css         estilo da moldura
+css/conversor.css      estilo do conversor
 js/zpl.js             ZPL → lista de etiquetas (puro)
 js/imagem.js          decodificação hex/Z64/B64 (puro)
 js/bitmap.js          montagem da etiqueta em bitmap 1-bit (puro)
 js/pdf.js             PDF a partir dos bitmaps (puro)
 js/tela.js            canvas/prévia/impressão (navegador)
 js/config.js          ID do AdSense, slots, textos
+js/conversor.js       montado a partir de js/*.js por `npm run montar` (não editar à mão)
+ferramentas/site.json nome e endereço oficial do site (fonte única)
+ferramentas/publicar.js  gera dist/: troca __URL_SITE__, robots.txt, sitemap.xml
+ferramentas/montar.js monta js/conversor.js
+ferramentas/indexnow.js  aviso manual ao IndexNow (só o dono roda, depois de subir o dist/)
 testes/               *.test.js (node:test)
 testes/fixtures/      ZPL sintéticos + bitmaps esperados
 testes/apoio/         utilitários de teste: bitmap, codificadores, calibração, medidas
@@ -47,8 +59,9 @@ docs/                 briefing e diagnóstico (diagnostico.md)
 ```
 
 ## Como rodar
-- **Testes:** `npm test` (usa `node --test`, Node 22+; sem instalar nada).
+- **Testes:** `npm test` (usa `node --test`, Node 22+; sem instalar nada). No navegador: `npm run teste:navegador`.
 - **Site local:** `npx serve .` ou `python -m http.server 8000` e abrir `http://localhost:8000`. (Módulos ES não funcionam abrindo o arquivo direto com `file://`.)
+- **Publicar:** `npm run dist` (confere o conversor, roda os testes e gera `dist/`); o dono sobe o **conteúdo** de `dist/` na raiz do subdomínio. O GitHub Pages está desligado; o GitHub Actions (`.github/workflows/testes.yml`) só testa e monta, sem deploy.
 
 ## Equipe e fluxo
 O agente principal é o **gerente**: distribui o trabalho, revisa, integra e faz os commits.
