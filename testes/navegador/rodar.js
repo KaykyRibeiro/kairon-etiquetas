@@ -32,6 +32,9 @@ const RAIZ = fileURLToPath(new URL("../../", import.meta.url));
 const FIXTURES = join(RAIZ, "testes", "fixtures");
 const SAIDA = join(RAIZ, "testes", "saida");
 const SANDBOX = "allow-scripts allow-modals allow-downloads";
+// URL_BASE=https://…/ roda contra o site publicado, sem servidor local.
+const URL_BASE = process.env.URL_BASE ? new URL(process.env.URL_BASE.endsWith("/") ? process.env.URL_BASE : process.env.URL_BASE + "/") : null;
+const usaIndex = () => !!URL_BASE || (existsSync(join(RAIZ, "index.html")) && process.env.MOLDURA !== "teste");
 
 let falhas = 0;
 const ok = (cond, texto, detalhe) => {
@@ -274,9 +277,8 @@ async function baixar(cdp, ctx, pastaDownload, eventos, nomesFixture, rotulo) {
 }
 
 async function cenarioMoldura(cdp, base, pastaDownload, eventosBrowser) {
-  const usaIndex = existsSync(join(RAIZ, "index.html")) && process.env.MOLDURA !== "teste";
-  const pagina = usaIndex ? "/index.html" : "/testes/navegador/moldura-teste.html";
-  console.log(`\n# Moldura: ${pagina}${usaIndex ? "" : " (index.html não existe)"}`);
+  const pagina = usaIndex() ? "/index.html" : "/testes/navegador/moldura-teste.html";
+  console.log(`\n# Moldura: ${pagina}${usaIndex() ? "" : " (index.html não existe)"}`);
   const aba = await abrirAba(cdp, "moldura");
   await cdp.enviar("Page.navigate", { url: base + pagina }, aba.sessao);
   const ctx = await contextoConversor(cdp, aba);
@@ -400,8 +402,7 @@ async function cenarioDireto(cdp, base) {
 
 // I2: soltar um arquivo sobre a MOLDURA (fora do iframe) não navega e não chega ao conversor.
 async function cenarioSoltarNaMoldura(cdp, base) {
-  const usaIndex = existsSync(join(RAIZ, "index.html")) && process.env.MOLDURA !== "teste";
-  if (!usaIndex) { console.log("\n# (pulado) soltar na moldura: só com index.html"); return null; }
+  if (!usaIndex()) { console.log("\n# (pulado) soltar na moldura: só com index.html"); return null; }
   console.log("\n# Soltar arquivo sobre o título da moldura (index.html)");
   const aba = await abrirAba(cdp, "soltar-moldura");
   await cdp.enviar("Page.navigate", { url: base + "/index.html" }, aba.sessao);
@@ -421,8 +422,7 @@ async function cenarioSoltarNaMoldura(cdp, base) {
 
 // I3: a impressão da moldura não leva anúncio.
 async function cenarioImpressaoMoldura(cdp, base) {
-  const usaIndex = existsSync(join(RAIZ, "index.html")) && process.env.MOLDURA !== "teste";
-  if (!usaIndex) { console.log("\n# (pulado) impressão da moldura: só com index.html"); return null; }
+  if (!usaIndex()) { console.log("\n# (pulado) impressão da moldura: só com index.html"); return null; }
   console.log("\n# Impressão da moldura (index.html) sem anúncios");
   const aba = await abrirAba(cdp, "imprimir-moldura");
   await cdp.enviar("Page.navigate", { url: base + "/index.html" }, aba.sessao);
@@ -449,10 +449,32 @@ async function cenarioImpressaoMoldura(cdp, base) {
   return aba;
 }
 
+// Abre conversor.html como página principal com o MESMO sandbox do iframe (origem opaca).
+// Local: o servidor de teste põe o cabeçalho CSP "sandbox". Site publicado: o cabeçalho
+// é acrescentado na resposta pelo próprio Chrome (Fetch), sem mudar o conteúdo.
+async function abrirConversorSandbox(cdp, aba, base) {
+  if (URL_BASE) {
+    cdp.ouvir(async (metodo, p, sid) => {
+      if (sid !== aba.sessao || metodo !== "Fetch.requestPaused") return;
+      try {
+        const { body, base64Encoded } = await cdp.enviar("Fetch.getResponseBody", { requestId: p.requestId }, sid);
+        const cab = (p.responseHeaders || []).filter(h => h.name.toLowerCase() !== "content-length");
+        cab.push({ name: "Content-Security-Policy", value: "sandbox " + SANDBOX });
+        await cdp.enviar("Fetch.fulfillRequest", {
+          requestId: p.requestId, responseCode: p.responseStatusCode || 200, responseHeaders: cab,
+          body: base64Encoded ? body : Buffer.from(body).toString("base64"),
+        }, sid);
+      } catch (e) { console.log("        (Fetch) " + e.message); }
+    });
+    await cdp.enviar("Fetch.enable", { patterns: [{ urlPattern: "*conversor.html?sandbox=1*", requestStage: "Response" }] }, aba.sessao);
+  }
+  await cdp.enviar("Page.navigate", { url: base + "/conversor.html?sandbox=1" }, aba.sessao);
+}
+
 async function cenarioImpressao(cdp, base) {
   console.log("\n# Impressão: conversor.html em sandbox (mesmas flags do iframe), Page.printToPDF");
   const aba = await abrirAba(cdp, "impressao");
-  await cdp.enviar("Page.navigate", { url: base + "/conversor.html?sandbox=1" }, aba.sessao);
+  await abrirConversorSandbox(cdp, aba, base);
   const ctx = await contextoConversor(cdp, aba);
   ok((await avaliar(cdp, ctx, "self.origin")) === "null", "aba de impressão também tem origem opaca");
   const nomes = ["formato-shopee.zpl", "calibracao-203.zpl", "calibracao-300.zpl"];
@@ -482,7 +504,7 @@ async function cenarioVolume(cdp, base, pastaTemp) {
   const caminho = join(pastaTemp, "trezentas.txt");
   writeFileSync(caminho, um.repeat(150));
   const aba = await abrirAba(cdp, "volume");
-  await cdp.enviar("Page.navigate", { url: base + "/conversor.html?sandbox=1" }, aba.sessao);
+  await abrirConversorSandbox(cdp, aba, base);
   const ctx = await contextoConversor(cdp, aba);
   const { x, y } = await avaliar(cdp, ctx, `(() => { const r = document.getElementById("zona").getBoundingClientRect(); return { x: r.x + r.width / 2, y: r.y + 20 }; })()`);
   const dados = { items: [], files: [caminho], dragOperationsMask: 1 };
@@ -507,6 +529,13 @@ function conferirRede(abas, base) {
   console.log("\n# Rede e console");
   const todas = abas.flatMap(a => a.rede);
   const estranhas = todas.filter(r => {
+    if (URL_BASE) {
+      // Site publicado: só blob: locais ou o próprio host, sempre GET sem corpo.
+      if (r.url.startsWith("blob:")) return false;
+      let host = "";
+      try { host = new URL(r.url).host; } catch {}
+      return host !== URL_BASE.host || r.metodo !== "GET" || r.corpo;
+    }
     if (r.url.startsWith("blob:") || r.url.startsWith("data:")) return false;
     if (!r.url.startsWith(base + "/")) return true;
     return r.metodo !== "GET" || r.corpo;
@@ -514,15 +543,20 @@ function conferirRede(abas, base) {
   const blobs = todas.filter(r => r.url.startsWith("blob:"));
   console.log(`        requisições vistas pelo Chrome: ${todas.length} (${blobs.length} a URLs blob: locais, todas blob:null/…: ${blobs.every(r => r.url.startsWith("blob:null/"))})`);
   console.log("        fora as blob:, só: " + JSON.stringify([...new Set(todas.filter(r => !r.url.startsWith("blob:")).map(r => r.url.replace(base, "")))]));
-  ok(estranhas.length === 0, "Chrome: toda requisição é GET sem corpo ao próprio site (ou blob:/data: locais)", estranhas);
-  const doServidor = requisicoesServidor;
-  const caminhos = [...new Set(doServidor.map(r => r.caminho))];
-  const permitidos = c => !c.startsWith("/testes/") || c === "/testes/navegador/moldura-teste.html";
-  ok(doServidor.every(r => r.metodo === "GET" && r.corpo === 0), "servidor: nenhuma requisição com corpo (nenhum byte de arquivo enviado)", doServidor.filter(r => r.metodo !== "GET" || r.corpo));
-  ok(caminhos.every(permitidos), "servidor: só arquivos estáticos do site (nada de testes/fixtures)", caminhos);
-  const conteudo = readFileSync(join(FIXTURES, "formato-shopee.zpl"), "utf8").slice(0, 40);
-  ok(!doServidor.some(r => (r.caminho + r.busca).includes("DEMO") || (r.caminho + r.busca).includes(conteudo)), "servidor: nenhum trecho do arquivo em URL");
-  console.log("        arquivos pedidos ao servidor: " + JSON.stringify(caminhos));
+  ok(estranhas.length === 0, URL_BASE
+    ? `Chrome: toda requisição é GET sem corpo para ${URL_BASE.host} (ou blob: locais)`
+    : "Chrome: toda requisição é GET sem corpo ao próprio site (ou blob:/data: locais)", estranhas);
+  if (URL_BASE) console.log("        (pulado) log do servidor: sem servidor local contra o site publicado");
+  else {
+    const doServidor = requisicoesServidor;
+    const caminhos = [...new Set(doServidor.map(r => r.caminho))];
+    const permitidos = c => !c.startsWith("/testes/") || c === "/testes/navegador/moldura-teste.html";
+    ok(doServidor.every(r => r.metodo === "GET" && r.corpo === 0), "servidor: nenhuma requisição com corpo (nenhum byte de arquivo enviado)", doServidor.filter(r => r.metodo !== "GET" || r.corpo));
+    ok(caminhos.every(permitidos), "servidor: só arquivos estáticos do site (nada de testes/fixtures)", caminhos);
+    const conteudo = readFileSync(join(FIXTURES, "formato-shopee.zpl"), "utf8").slice(0, 40);
+    ok(!doServidor.some(r => (r.caminho + r.busca).includes("DEMO") || (r.caminho + r.busca).includes(conteudo)), "servidor: nenhum trecho do arquivo em URL");
+    console.log("        arquivos pedidos ao servidor: " + JSON.stringify(caminhos));
+  }
 
   const logs = abas.flatMap(a => a.console.map(l => ({ aba: a.rotulo, ...l })));
   ok(!logs.some(ehErroCsp), "zero erros de CSP no console", logs.filter(ehErroCsp));
@@ -534,8 +568,8 @@ function conferirRede(abas, base) {
 }
 
 async function principal() {
-  const servidor = await iniciarServidor();
-  const base = "http://127.0.0.1:" + servidor.address().port;
+  const servidor = URL_BASE ? null : await iniciarServidor();
+  const base = URL_BASE ? URL_BASE.href.slice(0, -1) : "http://127.0.0.1:" + servidor.address().port;
   const perfil = mkdtempSync(join(tmpdir(), "kairon-chrome-"));
   const pastaDownload = mkdtempSync(join(tmpdir(), "kairon-download-"));
   let chrome, cdp;
@@ -544,7 +578,7 @@ async function principal() {
     cdp = new Cdp(chrome.ws);
     await cdp.aberto;
     const versao = await cdp.enviar("Browser.getVersion");
-    console.log(`Chrome: ${versao.product} (${chrome.exe})\nServidor: ${base}`);
+    console.log(`Chrome: ${versao.product} (${chrome.exe})\n${URL_BASE ? "Site publicado" : "Servidor"}: ${base}`);
     const eventosBrowser = [];
     cdp.ouvir((metodo, p, sid) => { if (!sid && metodo.startsWith("Browser.download")) eventosBrowser.push({ metodo, p }); });
     await cdp.enviar("Browser.setDownloadBehavior", { behavior: "allowAndName", downloadPath: pastaDownload, eventsEnabled: true });
@@ -563,7 +597,7 @@ async function principal() {
   } finally {
     try { cdp && (await cdp.enviar("Browser.close").catch(() => {})); } catch {}
     cdp && cdp.fechar();
-    servidor.close();
+    if (servidor) servidor.close();
     await esperar(500);
     if (chrome) try { chrome.proc.kill(); } catch {}
     for (const p of [perfil, pastaDownload]) try { rmSync(p, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 }); } catch {}
