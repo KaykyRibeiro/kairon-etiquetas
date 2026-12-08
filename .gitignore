@@ -20,3 +20,5 @@ desktop.ini
 
 # Pasta gerada para publicação
 _site/
+dist/
+kairon-etiquetas-dist.zip

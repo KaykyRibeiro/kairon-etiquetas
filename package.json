@@ -6,6 +6,7 @@
   "type": "module",
   "scripts": {
     "test": "node --test \"testes/**/*.test.js\"",
+    "dist": "node ferramentas/montar.js --conferir && npm test && node ferramentas/publicar.js dist",
     "montar": "node ferramentas/montar.js",
     "teste:navegador": "node testes/navegador/rodar.js"
   },

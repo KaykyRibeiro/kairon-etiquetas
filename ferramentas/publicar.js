@@ -6,7 +6,11 @@ import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const raiz = fileURLToPath(new URL("..", import.meta.url));
-const saida = join(raiz, "_site");
+// Pasta de saída: _site (padrão, GitHub Actions) ou a passada como argumento, ex.: dist
+const nomeSaida = process.argv[2] || "_site";
+// Só um nome simples de pasta dentro do projeto (evita apagar outro lugar com rmSync).
+if (!/^[\w-]+$/.test(nomeSaida)) throw new Error("Nome de pasta de saída inválido.");
+const saida = join(raiz, nomeSaida);
 
 const ARQUIVOS = [
   "index.html", "conversor.html", "ajuda.html", "privacidade.html", "404.html",
@@ -27,4 +31,4 @@ for (const item of OPCIONAIS) {
   if (existsSync(join(raiz, item))) cpSync(join(raiz, item), join(saida, item));
 }
 writeFileSync(join(saida, ".nojekyll"), "");
-console.log("_site/ pronto com", ARQUIVOS.length, "itens do site.");
+console.log(`${nomeSaida}/ pronto com`, ARQUIVOS.length, "itens do site.");
