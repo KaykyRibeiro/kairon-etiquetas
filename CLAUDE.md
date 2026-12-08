@@ -45,6 +45,7 @@ js/tela.js            canvas/prévia/impressão (navegador)
 js/config.js          ID do AdSense, slots, textos
 js/conversor.js       montado a partir de js/*.js por `npm run montar` (não editar à mão)
 ferramentas/site.json nome e endereço oficial do site (fonte única)
+ferramentas/compartilhar.svg  fonte da img/compartilhar.png (não vai ao ar)
 ferramentas/publicar.js  gera dist/: troca __URL_SITE__, robots.txt, sitemap.xml
 ferramentas/montar.js monta js/conversor.js
 ferramentas/indexnow.js  aviso manual ao IndexNow (só o dono roda, depois de subir o dist/)

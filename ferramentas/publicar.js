@@ -11,7 +11,9 @@
 //  - domínio não definido (vazio ou SEU-DOMINIO): remove as tags que têm o token
 //    (canonical, og:url, og:image, twitter:image, JSON-LD), robots.txt sem Sitemap e
 //    nenhum sitemap.xml.
-// Em qualquer caso a saída nunca contém __URL_SITE__ nem SEU-DOMINIO: sobrou, dá erro.
+// Em qualquer caso a saída nunca contém __URL_SITE__, SEU-DOMINIO nem marcador do modelo
+// de guia ([SLUG], [TÍTULO]...): sobrou, dá erro com arquivo e linha. Página no sitemap
+// com class="pendente" só gera aviso. Só vão as páginas da raiz listadas abaixo.
 
 import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { join, relative, sep, extname } from "node:path";
@@ -21,8 +23,15 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 export const TOKEN = "__URL_SITE__";
 export const PROIBIDOS = [TOKEN, "SEU-DOMINIO"];
 
-// Páginas que precisam existir (as demais .html da raiz, como sobre.html, entram se existirem).
-const PAGINAS_OBRIGATORIAS = ["index.html", "conversor.html", "ajuda.html", "privacidade.html", "404.html"];
+// Páginas da raiz em lista explícita: as obrigatórias precisam existir; as opcionais
+// conhecidas entram se existirem. Qualquer outro .html solto na raiz NÃO vai ao ar
+// (evita publicar rascunho ou cópia esquecida); só gera aviso.
+export const PAGINAS_OBRIGATORIAS = ["index.html", "conversor.html", "ajuda.html", "privacidade.html", "404.html"];
+export const PAGINAS_OPCIONAIS = ["sobre.html"];
+// Marcadores do modelo de guia (ferramentas/modelo-guia.html): sobrou, é guia não preenchido.
+export const MARCADORES_MODELO = ["[SLUG]", "[TÍTULO]", "[DESCRIÇÃO]", "[DATA-ISO]", "[DATA]"];
+// class="... pendente ..." marca texto que o dono ainda vai escrever.
+const RE_PENDENTE = /\bclass\s*=\s*["'][^"']*(?<![\w-])pendente(?![\w-])[^"']*["']/i;
 const ARQUIVOS = [
   "css",
   "js/moldura.js", "js/anuncios.js", "js/config.js", "js/conversor.js",
@@ -130,6 +139,26 @@ export function dataDoGit(raiz, rel) {
   return hoje();
 }
 
+/** Números das linhas (a partir de 1) em que o teste é verdadeiro. */
+function linhasCom(texto, teste) {
+  const linhas = [];
+  texto.split("\n").forEach((l, i) => { if (teste(l)) linhas.push(i + 1); });
+  return linhas;
+}
+
+/** Primeiro texto proibido/marcador do modelo encontrado: { item, linha } ou null. */
+export function acharProibido(texto) {
+  for (const item of [...PROIBIDOS, ...MARCADORES_MODELO]) {
+    if (texto.includes(item)) return { item, linha: linhasCom(texto, l => l.includes(item))[0] };
+  }
+  return null;
+}
+
+/** Linhas com class="pendente" (texto que o dono ainda vai escrever). */
+export function linhasPendentes(html) {
+  return linhasCom(html, l => RE_PENDENTE.test(l));
+}
+
 function listarArquivos(pasta) {
   return readdirSync(pasta, { recursive: true }).map(String)
     .map(n => join(pasta, n))
@@ -139,20 +168,27 @@ function listarArquivos(pasta) {
 /**
  * Monta a pasta de saída. Devolve um resumo (para log e testes).
  * @param {{ raiz: string, saida: string, site: { nome: string, url: string|null },
- *           chaveIndexNow?: string, dataDe?: (rel: string) => string }} opcoes
+ *           chaveIndexNow?: string, dataDe?: (rel: string) => string,
+ *           avisar?: (msg: string) => void }} opcoes
  */
-export function publicar({ raiz, saida, site, chaveIndexNow, dataDe }) {
+export function publicar({ raiz, saida, site, chaveIndexNow, dataDe, avisar = console.warn }) {
   const url = site.url;
   const datar = dataDe || (rel => dataDoGit(raiz, rel));
+  const avisos = [];
+  const aviso = msg => { avisos.push(msg); avisar(`Aviso: ${msg}`); };
   if (chaveIndexNow) validarChaveIndexNow(chaveIndexNow);
+
+  // Páginas da raiz: só as da lista (obrigatórias + opcionais conhecidas que existirem).
+  for (const p of PAGINAS_OBRIGATORIAS)
+    if (!existsSync(join(raiz, p))) throw new Error(`Arquivo do site não encontrado: ${p}`);
+  const paginasRaiz = [...PAGINAS_OBRIGATORIAS, ...PAGINAS_OPCIONAIS.filter(p => existsSync(join(raiz, p)))];
+  const conhecidas = new Set(paginasRaiz.concat(PAGINAS_OPCIONAIS));
+  for (const n of readdirSync(raiz).sort())
+    if (/\.html?$/i.test(n) && !conhecidas.has(n) && statSync(join(raiz, n)).isFile())
+      aviso(`${n} está na raiz mas não está na lista de páginas do publicar.js: NÃO vai ao ar.`);
 
   rmSync(saida, { recursive: true, force: true });
   mkdirSync(saida, { recursive: true });
-
-  // Páginas da raiz: as obrigatórias + qualquer outra .html que exista (ex.: sobre.html).
-  for (const p of PAGINAS_OBRIGATORIAS)
-    if (!existsSync(join(raiz, p))) throw new Error(`Arquivo do site não encontrado: ${p}`);
-  const paginasRaiz = readdirSync(raiz).filter(n => n.endsWith(".html") && statSync(join(raiz, n)).isFile());
   for (const p of paginasRaiz) cpSync(join(raiz, p), join(saida, p));
   for (const item of ARQUIVOS) {
     const origem = join(raiz, item);
@@ -176,7 +212,13 @@ export function publicar({ raiz, saida, site, chaveIndexNow, dataDe }) {
     writeFileSync(arquivo, html);
     const ehGuia = rel.split(sep)[0] === "guias";
     const publica = ehGuia ? rel.split(sep).at(-1) === "index.html" : !rel.includes(sep);
-    if (publica && !ehNoindex(html)) paginasSitemap.push({ rel, caminho: caminhoPublico(rel) });
+    if (publica && !ehNoindex(html)) {
+      paginasSitemap.push({ rel, caminho: caminhoPublico(rel) });
+      // Página que vai ao Google com texto ainda por escrever: avisa (não trava).
+      const pendentes = linhasPendentes(html);
+      if (pendentes.length)
+        aviso(`${rel.split(sep).join("/")} vai para o sitemap com class="pendente" (linha ${pendentes.join(", ")}): falta o texto do dono.`);
+    }
   }
   // Página inicial primeiro, o resto em ordem alfabética (saída estável).
   paginasSitemap.sort((a, b) => (a.caminho === "/" ? -1 : b.caminho === "/" ? 1 : a.caminho.localeCompare(b.caminho)));
@@ -190,14 +232,14 @@ export function publicar({ raiz, saida, site, chaveIndexNow, dataDe }) {
   let indexNow = false;
   if (chaveIndexNow) {
     if (url) { writeFileSync(join(saida, `${chaveIndexNow}.txt`), chaveIndexNow); indexNow = true; }
-    else console.warn("INDEXNOW_KEY ignorada: o domínio não está definido em ferramentas/site.json.");
+    else aviso("INDEXNOW_KEY ignorada: o domínio não está definido em ferramentas/site.json.");
   }
 
-  // Trava final: nada de token nem SEU-DOMINIO em nenhum arquivo de texto da saída.
+  // Trava final: nada de token, SEU-DOMINIO nem marcador do modelo de guia em nenhum
+  // arquivo de texto da saída.
   for (const arquivo of listarArquivos(saida).filter(c => TEXTO.has(extname(c).toLowerCase()))) {
-    const texto = readFileSync(arquivo, "utf8");
-    for (const proibido of PROIBIDOS)
-      if (texto.includes(proibido)) throw new Error(`${relative(saida, arquivo)} ainda contém ${proibido}.`);
+    const achado = acharProibido(readFileSync(arquivo, "utf8"));
+    if (achado) throw new Error(`${relative(saida, arquivo)}, linha ${achado.linha}: ainda contém ${achado.item}.`);
   }
 
   return {
@@ -205,6 +247,7 @@ export function publicar({ raiz, saida, site, chaveIndexNow, dataDe }) {
     paginas: paginasSitemap.map(p => p.caminho),
     arquivos: listarArquivos(saida).map(c => relative(saida, c).split(sep).join("/")).sort(),
     indexNow,
+    avisos,
   };
 }
 

@@ -205,7 +205,66 @@ test("token fora das tags previstas, sem domínio, dá erro (não publica link q
 });
 
 test("SEU-DOMINIO esquecido em qualquer arquivo do site dá erro", () => {
-  assert.throws(() => rodar(URL_SITE, {}, { "js/config.js": "const u = 'https://SEU-DOMINIO.com.br';" }), /js[\\/]config\.js ainda contém SEU-DOMINIO/);
+  assert.throws(() => rodar(URL_SITE, {}, { "js/config.js": "const u = 'https://SEU-DOMINIO.com.br';" }), /js[\\/]config\.js, linha 1: ainda contém SEU-DOMINIO/);
+});
+
+test("marcadores do modelo de guia esquecidos dão erro com arquivo e linha", () => {
+  const casos = [
+    ["guias/novo/index.html", "<html><head><title>[TÍTULO] | x</title></head></html>", /guias[\\/]novo[\\/]index\.html, linha 1: ainda contém \[TÍTULO\]/],
+    ["guias/novo/index.html", "<html>\n<head></head>\n<body><a href=\"../../guias/[SLUG]/\">x</a></body></html>", /guias[\\/]novo[\\/]index\.html, linha 3: ainda contém \[SLUG\]/],
+    ["ajuda.html", "<html>\n<meta name=\"description\" content=\"[DESCRIÇÃO]\">\n</html>", /ajuda\.html, linha 2: ainda contém \[DESCRIÇÃO\]/],
+    ["sobre.html", "<html>\n\n\n<time datetime=\"[DATA-ISO]\">x</time></html>", /sobre\.html, linha 4: ainda contém \[DATA-ISO\]/],
+    ["sobre.html", "<html><p>Atualizado em [DATA].</p></html>", /sobre\.html, linha 1: ainda contém \[DATA\]/],
+  ];
+  for (const [arquivo, conteudo, erro] of casos) {
+    assert.throws(() => rodar(URL_SITE, { avisar: () => {} }, { [arquivo]: conteudo }), erro, arquivo);
+    assert.throws(() => rodar(null, { avisar: () => {} }, { [arquivo]: conteudo }), erro, `${arquivo} sem domínio`);
+  }
+  // Outros colchetes (ex.: marcadores do dono) não travam: são do aviso de "pendente".
+  const { limpar } = rodar(URL_SITE, { avisar: () => {} }, { "sobre.html": cabeca("sobre.html") + "<p>[DATAS] [SLUGS]</p>" });
+  limpar();
+});
+
+test("página no sitemap com class=\"pendente\" gera aviso (sem erro); com noindex, não", () => {
+  const pendente = cabeca("privacidade.html").replace("<body>", '<body>\n<p class="pendente pendente--bloco">[E-MAIL]</p>\n<span class="pendente">x</span>');
+  const avisos = [];
+  const { r, limpar } = rodar(URL_SITE, { avisar: m => avisos.push(m) }, {
+    "privacidade.html": pendente,
+    // noindex: fora do sitemap, então não avisa.
+    "sobre.html": pendente.replace("<head>", '<head><meta name="robots" content="noindex">'),
+    // classe parecida não conta.
+    "ajuda.html": cabeca("ajuda.html").replace("<body>", '<body class="nao-pendente pendente-x">'),
+  });
+  try {
+    assert.ok(r.paginas.includes("/privacidade.html") && !r.paginas.includes("/sobre.html"));
+    assert.equal(r.avisos.length, 1, r.avisos.join("\n"));
+    assert.match(r.avisos[0], /^privacidade\.html vai para o sitemap com class="pendente" \(linha 19, 20\)/);
+    assert.deepEqual(avisos, r.avisos.map(a => `Aviso: ${a}`));
+  } finally { limpar(); }
+});
+
+test("só as páginas da lista vão ao ar; .html solto na raiz fica fora, com aviso", () => {
+  const avisos = [];
+  const { r, existe, limpar } = rodar(URL_SITE, { avisar: m => avisos.push(m) }, {
+    "rascunho.html": cabeca("rascunho.html"), "copia de index.html": cabeca(""),
+  });
+  try {
+    for (const fora of ["rascunho.html", "copia de index.html"]) {
+      assert.ok(!existe(fora), fora);
+      assert.ok(r.avisos.some(a => a.startsWith(`${fora} está na raiz`) && a.includes("NÃO vai ao ar")), fora);
+    }
+    assert.equal(r.avisos.length, 2, r.avisos.join("\n"));
+    assert.ok(!r.paginas.includes("/rascunho.html"));
+    for (const p of ["index.html", "conversor.html", "ajuda.html", "privacidade.html", "404.html", "sobre.html"]) assert.ok(existe(p), p);
+  } finally { limpar(); }
+  // sobre.html é opcional: sem ele, publica normalmente e sem aviso.
+  const raiz = criarProjeto();
+  try {
+    rmSync(join(raiz, "sobre.html"));
+    const r2 = publicar({ raiz, saida: join(raiz, "dist"), site: { nome: "x", url: URL_SITE }, dataDe: () => DATA, avisar: () => {} });
+    assert.ok(!r2.paginas.includes("/sobre.html"));
+    assert.deepEqual(r2.avisos, []);
+  } finally { rmSync(raiz, { recursive: true, force: true }); }
 });
 
 test("página obrigatória faltando dá erro", () => {
@@ -223,10 +282,11 @@ test("IndexNow: <chave>.txt na raiz só com chave válida e domínio definido", 
     assert.equal(com.ler(`${chave}.txt`), chave);
     assert.equal(com.r.indexNow, true);
   } finally { com.limpar(); }
-  const semDominio = rodar(null, { chaveIndexNow: chave });
+  const semDominio = rodar(null, { chaveIndexNow: chave, avisar: () => {} });
   try {
     assert.ok(!semDominio.existe(`${chave}.txt`));
     assert.equal(semDominio.r.indexNow, false);
+    assert.ok(semDominio.r.avisos.some(a => a.startsWith("INDEXNOW_KEY ignorada")), semDominio.r.avisos.join(" | "));
   } finally { semDominio.limpar(); }
   const semChave = rodar(URL_SITE);
   try { assert.ok(!semChave.r.arquivos.some(a => /^[A-Za-z0-9-]{8,128}\.txt$/.test(a) && a !== "robots.txt")); } finally { semChave.limpar(); }
@@ -240,13 +300,22 @@ test("repositório: publicar gera saída sem token, com conversor/404 fora do si
   for (const url of [site.url, null]) {
     const saida = mkdtempSync(join(tmpdir(), "etf-dist-"));
     try {
-      const r = publicar({ raiz: RAIZ, saida, site: { ...site, url }, dataDe: () => DATA });
+      const r = publicar({ raiz: RAIZ, saida, site: { ...site, url }, dataDe: () => DATA, avisar: () => {} });
+      // Aviso só de texto pendente em página do sitemap (nenhum .html solto na raiz).
+      for (const a of r.avisos) assert.match(a, /vai para o sitemap com class="pendente"/, a);
+      // sobre.html vai ao ar; enquanto tiver marcadores do dono (class="pendente"),
+      // precisa de noindex e fica fora do sitemap.
+      const sobre = readFileSync(join(saida, "sobre.html"), "utf8");
+      if (/class="[^"]*\bpendente\b/.test(sobre)) {
+        assert.ok(ehNoindex(sobre), "sobre.html com marcadores e sem noindex");
+        assert.ok(!r.paginas.includes("/sobre.html"), "sobre.html no sitemap");
+      }
       for (const [arquivo, texto] of todosOsTextos(saida)) {
         assert.ok(!texto.includes(TOKEN), `${arquivo} contém ${TOKEN}`);
         assert.ok(!texto.includes("SEU-DOMINIO"), `${arquivo} contém SEU-DOMINIO`);
       }
       assert.ok(ehNoindex(readFileSync(join(saida, "conversor.html"), "utf8")), "conversor.html sem noindex");
-      for (const fora of ["testes", "docs", "referencia", "prototipo", "ferramentas", "amostras-privadas", "js/tela.js", "js/zpl.js", "package.json"])
+      for (const fora of ["testes", "docs", "referencia", "prototipo", "ferramentas", "amostras-privadas", "js/tela.js", "js/zpl.js", "package.json", "img/compartilhar.svg"])
         assert.ok(!existsSync(join(saida, fora)), `${fora} não pode ir ao ar`);
       if (url) {
         assert.ok(r.paginas.includes("/") && r.paginas.includes("/ajuda.html") && r.paginas.includes("/privacidade.html"), r.paginas.join(" "));
@@ -264,6 +333,18 @@ test("conversor.html: noindex e CSP rígida de sempre", () => {
   assert.ok(ehNoindex(html));
   assert.ok(html.includes(`<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src blob:; form-action 'none'; base-uri 'none'">`));
   assert.match(html, /<title>[^<]*Etiqueta Térmica Fácil<\/title>/);
+});
+
+test("404.html: caminhos a partir da raiz (aparece em URLs fundas) e noindex", () => {
+  const html = readFileSync(join(RAIZ, "404.html"), "utf8");
+  assert.ok(ehNoindex(html));
+  const caminhos = [...html.matchAll(/\b(?:href|src)\s*=\s*"([^"]*)"/g)].map(m => m[1]);
+  assert.ok(caminhos.length >= 5, caminhos.join(" "));
+  for (const c of caminhos)
+    assert.ok(c.startsWith("#") || (c.startsWith("/") && !c.startsWith("//")), `caminho relativo ou externo no 404.html: ${c}`);
+  for (const c of caminhos.filter(c => c.startsWith("/") && c !== "/"))
+    assert.ok(existsSync(join(RAIZ, c.slice(1))), `404.html aponta para arquivo que não existe: ${c}`);
+  for (const esperado of ["/css/estilo.css", "/img/favicon.svg", "/", "/ajuda.html"]) assert.ok(caminhos.includes(esperado), esperado);
 });
 
 test("nome do PDF baixado é etiquetas-termica-facil.pdf", () => {
