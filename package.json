@@ -1,17 +1,19 @@
 {
-  "name": "kairon-etiquetas",
+  "name": "etiqueta-termica-facil",
   "version": "0.1.0",
-  "description": "Imprima etiquetas ZPL (.txt da Shopee) em 10 x 15 cm direto do navegador. O arquivo não sai do seu computador.",
+  "description": "Etiqueta Térmica Fácil: imprima a etiqueta da Shopee (.txt em ZPL) na impressora térmica 10 x 15 cm direto do navegador. O arquivo não sai do seu computador.",
   "private": true,
   "type": "module",
   "scripts": {
     "test": "node --test \"testes/**/*.test.js\"",
     "dist": "node ferramentas/montar.js --conferir && npm test && node ferramentas/publicar.js dist",
     "montar": "node ferramentas/montar.js",
-    "teste:navegador": "node testes/navegador/rodar.js"
+    "teste:navegador": "node testes/navegador/rodar.js",
+    "indexnow": "node ferramentas/indexnow.js"
   },
   "engines": {
     "node": ">=22"
   },
-  "license": "UNLICENSED"
+  "license": "UNLICENSED",
+  "homepage": "https://etiquetatermicafacil.kaironn.com"
 }

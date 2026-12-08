@@ -1,0 +1,44 @@
+# Testa e monta o Etiqueta Térmica Fácil a cada push e pull request.
+# NÃO publica nada: o GitHub Pages foi desligado. O site é hospedado pelo dono, que
+# gera a pasta com `npm run dist` e sobe o conteúdo de dist/ na raiz do subdomínio.
+name: Testes
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  testes:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # histórico completo: o lastmod do sitemap vem do git log de cada página
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Testes
+        run: npm test
+      - name: Conferir conversor montado
+        run: node ferramentas/montar.js --conferir
+      - name: Montar a pasta do site (confere token, robots.txt e sitemap.xml)
+        run: node ferramentas/publicar.js dist
+
+      # IndexNow: DESLIGADO. Como o site não é publicado por aqui, avisar os buscadores
+      # neste workflow chegaria antes de o dono subir o dist/. Fluxo recomendado, manual:
+      #   INDEXNOW_KEY=<chave> npm run dist
+      #   (suba o conteúdo de dist/ no servidor)
+      #   INDEXNOW_KEY=<chave> node ferramentas/indexnow.js --enviar
+      # Se um dia a publicação voltar a ser feita por aqui: crie o secret INDEXNOW_KEY,
+      # ponha no job "env: INDEXNOW_KEY: ${{ secrets.INDEXNOW_KEY }}" e descomente o passo
+      # abaixo DEPOIS do deploy (ele só roda se o secret existir).
+      # - name: Avisar IndexNow
+      #   if: ${{ env.INDEXNOW_KEY != '' }}
+      #   run: |
+      #     node ferramentas/publicar.js dist
+      #     node ferramentas/indexnow.js --enviar
